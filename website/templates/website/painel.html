@@ -1,0 +1,17 @@
+<h2>Painel do Administrador</h2>
+<p>Bem-vindo, {{ user.username }}! <form action="{% url 'logout' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit">Sair</button>
+</form></p>
+
+<h3>Mensagens Recebidas:</h3>
+<ul>
+    {% for mensagem in mensagens %}
+        <li>
+            <strong>{{ mensagem.nome }}:</strong> {{ mensagem.texto }}
+            <br><small>Enviado em: {{ mensagem.data_envio }}</small>
+        </li>
+    {% empty %}
+        <li>Nenhuma mensagem encontrada.</li>
+    {% endfor %}
+</ul>

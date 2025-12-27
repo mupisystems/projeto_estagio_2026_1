@@ -115,4 +115,16 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
+import os
+
+# URL que o navegador usa
 STATIC_URL = 'static/'
+
+# Onde o Django procura arquivos estáticos extras (na raiz)
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static'),
+]
+
+LOGIN_REDIRECT_URL = 'painel'
+
+LOGOUT_REDIRECT_URL = 'landpage'
