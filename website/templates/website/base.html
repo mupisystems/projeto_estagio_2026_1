@@ -25,7 +25,6 @@
                 {% if user.is_authenticated %}
                     <a href="{% url 'painel' %}" class="text-white hover:text-yellow-500 transition">Painel Admin</a>
                     <div class="inline-flex items-center ml-4 border-l border-gray-700 pl-4">
-                         <span class="text-yellow-500 text-xs mr-3 lowercase"> Let's go, {{ user.username }}</span>
                         <form action="{% url 'logout' %}" method="post" class="inline">
                             {% csrf_token %}
                             <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs transition uppercase">Sair</button>
@@ -44,7 +43,7 @@
     <footer class="bg-black text-center p-8 mt-auto border-t-2 border-yellow-500">
         <div class="container mx-auto text-gray-400 uppercase text-sm tracking-widest">
             <p class="font-black text-white mb-2"><span class="text-yellow-500">SYSTEM</span> GYM</p>
-            <p>&copy; 2026 - Desafie seus limites.</p>
+            <p>&copy; 2025 - João Gabriel do Carmo Brito</p>
         </div>
     </footer>
 

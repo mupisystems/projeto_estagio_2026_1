@@ -2,9 +2,7 @@
 
 {% block content %}
 <div class="container mx-auto py-10 px-4">
-
     <div class="bg-black p-8 rounded-sm shadow-2xl border-2 border-yellow-500">
-
         <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-gray-800 pb-4">
             <h2 class="text-3xl font-black text-white uppercase italic tracking-tighter">
                 <span class="text-yellow-500">Caixa de</span> Entrada
@@ -30,21 +28,31 @@
                 <tbody class="text-gray-300">
                     {% for msg in mensagens %}
                     <tr class="border-b border-gray-800 hover:bg-zinc-900 transition duration-200">
-
                         <td class="py-4 px-4 font-bold text-white">{{ msg.nome }}</td>
-
                         <td class="py-4 px-4 hover:text-yellow-500 transition cursor-pointer">
                             {{ msg.email }}
                         </td>
-
-                        <td class="py-4 px-4 text-sm text-gray-400 leading-relaxed">
-                            {{ msg.texto|truncatechars:50 }}
+                        <td class="py-4 px-4 text-sm text-gray-400 leading-relaxed min-w-[300px]">
+                            <div id="short-text-{{ msg.id }}" class="block">
+                                {{ msg.texto|truncatechars:45 }}
+                                {% if msg.texto|length > 45 %}
+                                    <button onclick="toggleMessage({{ msg.id }})" class="text-yellow-500 font-bold text-xs uppercase ml-1 hover:underline focus:outline-none">
+                                        Ler mais
+                                    </button>
+                                {% endif %}
+                            </div>
+                            <div id="full-text-{{ msg.id }}" class="hidden">
+                                <div class="bg-zinc-800 p-3 rounded-sm border-l-2 border-yellow-500 text-gray-200 mt-2">
+                                    {{ msg.texto|linebreaksbr }}
+                                </div>
+                                <button onclick="toggleMessage({{ msg.id }})" class="text-gray-500 font-bold text-xs uppercase mt-2 hover:text-white transition focus:outline-none">
+                                    Ler menos
+                                </button>
+                            </div>
                         </td>
-
                         <td class="py-4 px-4 text-xs font-mono text-gray-500">
                             {{ msg.data_envio|date:"d/m/Y H:i" }}
                         </td>
-
                         <td class="py-4 px-4">
                             {% if msg.respondido %}
                                 <span class="bg-green-900/30 text-green-400 border border-green-600/50 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
@@ -56,11 +64,9 @@
                                 </span>
                             {% endif %}
                         </td>
-
                         <td class="py-4 px-4">
                             {% if not msg.respondido %}
-                                <a href="{% url 'marcar_respondido' msg.id %}"
-                                   class="group flex items-center gap-2 text-yellow-500 hover:text-white transition font-bold text-xs uppercase tracking-wide">
+                                <a href="{% url 'marcar_respondido' msg.id %}" class="group flex items-center gap-2 text-yellow-500 hover:text-white transition font-bold text-xs uppercase tracking-wide">
                                    <span class="border border-yellow-500 group-hover:bg-yellow-500 group-hover:text-black rounded-full w-6 h-6 flex items-center justify-center transition">
                                      ✓
                                    </span>
@@ -83,7 +89,6 @@
         </div>
 
         <div class="flex justify-center items-center space-x-2 mt-8 pt-4 border-t border-gray-800">
-
             {% if mensagens.has_previous %}
                 <a href="?page={{ mensagens.previous_page_number }}" class="px-4 py-2 bg-zinc-800 text-white border border-zinc-700 hover:border-yellow-500 hover:text-yellow-500 rounded-sm text-sm font-bold uppercase transition">
                     &laquo; Anterior
@@ -107,8 +112,26 @@
                     Próxima &raquo;
                 </span>
             {% endif %}
-
         </div>
     </div>
 </div>
+
+<script>
+    function toggleMessage(id) {
+        const shortText = document.getElementById(`short-text-${id}`);
+        const fullText = document.getElementById(`full-text-${id}`);
+
+        if (shortText.classList.contains('hidden')) {
+            shortText.classList.remove('hidden');
+            shortText.classList.add('block');
+            fullText.classList.remove('block');
+            fullText.classList.add('hidden');
+        } else {
+            shortText.classList.remove('block');
+            shortText.classList.add('hidden');
+            fullText.classList.remove('hidden');
+            fullText.classList.add('block');
+        }
+    }
+</script>
 {% endblock %}

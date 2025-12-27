@@ -1,0 +1,57 @@
+[
+  {
+    "model": "website.mensagem",
+    "pk": 1,
+    "fields": {
+      "nome": "Carlos Silva",
+      "email": "carlos.bombado@gmail.com",
+      "texto": "Gostaria de saber se a academia abre nos feriados e qual o horário de funcionamento aos domingos.",
+      "respondido": false,
+      "data_envio": "2025-12-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "website.mensagem",
+    "pk": 2,
+    "fields": {
+      "nome": "Ana Júlia Fitness",
+      "email": "ana.ju@hotmail.com",
+      "texto": "Quero marcar uma aula experimental de Crossfit. Tem vaga para terça-feira às 19h?",
+      "respondido": true,
+      "data_envio": "2025-12-21T14:30:00Z"
+    }
+  },
+  {
+    "model": "website.mensagem",
+    "pk": 3,
+    "fields": {
+      "nome": "Roberto Frango",
+      "email": "beto123@uol.com.br",
+      "texto": "Vocês aceitam GymPass ou TotalPass? Qual o plano mínimo?",
+      "respondido": false,
+      "data_envio": "2025-12-22T09:15:00Z"
+    }
+  },
+  {
+    "model": "website.mensagem",
+    "pk": 4,
+    "fields": {
+      "nome": "Fernanda Nutri",
+      "email": "nanda.costa@email.com",
+      "texto": "Boa tarde, sou nutricionista e gostaria de propor uma parceria com a academia SYSTEM GYM.",
+      "respondido": false,
+      "data_envio": "2025-12-23T16:45:00Z"
+    }
+  },
+  {
+    "model": "website.mensagem",
+    "pk": 5,
+    "fields": {
+      "nome": "Pedro 'Hulk'",
+      "email": "pedrão.esmagador@gmail.com",
+      "texto": "O ar condicionado da área de pesos livres estava desligado ontem. Favor verificar.",
+      "respondido": true,
+      "data_envio": "2025-12-24T08:00:00Z"
+    }
+  }
+]
