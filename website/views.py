@@ -55,6 +55,7 @@ def painel_mensagens(request):
     page_obj = paginator.get_page(page_number)
     return render(request, 'website/painel.html', {'mensagens': page_obj})
 
+@login_required(login_url='login')
 def marcar_respondido(request, id):
     mensagem = get_object_or_404(Mensagem, id=id)
     mensagem.respondido = True

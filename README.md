@@ -43,7 +43,7 @@ Siga o passo a passo abaixo para executar o projeto em sua máquina local.
 
 ### 1. Clone o repositório
 ```bash
-git clone [https://github.com/DoCarmo121/projeto_estagio_2026_1.git](https://github.com/DoCarmo121/projeto_estagio_2026_1.git)
+git clone https://github.com/DoCarmo121/projeto_estagio_2026_1.git
 cd projeto_estagio_2026_1
 ```
 
@@ -95,3 +95,12 @@ Abra seu navegador e acesse os seguintes endereços:
 * Landing Page (Pública): http://127.0.0.1:8000/
 * Login do Admin: http://127.0.0.1:8000/login/
 * Painel de Mensagens: http://127.0.0.1:8000/painel/ (Requer login)
+
+---
+
+## 📧 Contato
+
+Desenvolvido por **João Gabriel do Carmo Brito**.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joaogabrieldcb) 
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DoCarmo121)
