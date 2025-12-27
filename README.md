@@ -1,4 +1,4 @@
-<img src="logo.png" alt="Mupi Systems Logo" width="200"/>
+<img src="doc_originais/logo.png" alt="Mupi Systems Logo" width="200"/>
 
 # 🚀 Teste Técnico - Estágio Desenvolvedor Full Stack
 
@@ -188,7 +188,7 @@ Estes elementos são **totalmente opcionais** e darão pontos extras:
 
 ## 🎨 Exemplos Visuais de Inspiração
 
-Na pasta [`examples/`](./examples) você encontrará **exemplos visuais** de design que podem servir como **inspiração** para suas interfaces:
+Na pasta [`examples/`](doc_originais/examples) você encontrará **exemplos visuais** de design que podem servir como **inspiração** para suas interfaces:
 
 ### 📸 O que tem na pasta:
 
