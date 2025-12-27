@@ -126,5 +126,11 @@ STATICFILES_DIRS = [
 ]
 
 LOGIN_REDIRECT_URL = 'painel'
-
 LOGOUT_REDIRECT_URL = 'landpage'
+
+# settings.py
+
+# Configuração de E-mail (Modo Desenvolvimento)
+# Isso faz o e-mail aparecer no terminal onde o runserver está rodando.
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_HOST_USER = 'no-reply@systemgym.com.br' # Remetente fictício

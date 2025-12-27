@@ -12,5 +12,5 @@ urlpatterns = [
 
     path('painel/', views.painel_mensagens, name='painel'),
 
-    path('mensagem/<int:id>/marcar_como_respondido', views.marcar_respondido, name='marcar_respondido'),
+    path('mensagem/<int:id>/marcar_como_respondido/', views.marcar_respondido, name='marcar_respondido'),
 ]
