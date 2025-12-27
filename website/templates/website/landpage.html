@@ -110,7 +110,7 @@
 </section>
 
 
-<section class="py-10 md:py-20 bg-yellow-500 text-black">
+<section id="formulario" class="py-10 md:py-20 bg-yellow-500 text-black">
     <div class="container mx-auto px-6 max-w-4xl">
 
         <h2 class="text-3xl md:text-4xl font-black uppercase italic text-center mb-8 tracking-tight">Comece Sua Jornada</h2>
@@ -140,7 +140,24 @@
             <p class="text-center text-lg font-medium mb-12">Dúvidas ou agendamento de aula experimental? Preencha abaixo e entraremos em contato.</p>
 
             <div class="bg-black p-6 md:p-10 rounded-sm shadow-2xl">
-                <form method="post" novalidate>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="mb-6 bg-green-900/20 border-l-4 border-green-500 p-4 flex items-center shadow-lg animate-pulse">
+                            <div class="text-green-500 mr-4">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-green-500 uppercase tracking-wider text-sm md:text-base">Confirmado</h4>
+                                <p class="text-green-100 text-xs md:text-sm font-bold">{{ message }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post" action="#formulario" novalidate>
                     {% csrf_token %}
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -173,7 +190,8 @@
                 </form>
             </div>
 
-        {% endif %} </div>
+        {% endif %}
+    </div>
 </section>
 
 <script>
