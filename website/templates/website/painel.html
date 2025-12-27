@@ -31,8 +31,13 @@
                     {% for msg in mensagens %}
                     <tr class="border-b border-gray-800 hover:bg-zinc-900 transition duration-200">
                         <td class="py-4 px-4 font-bold text-white">{{ msg.nome }}</td>
-                        <td class="py-4 px-4 hover:text-yellow-500 transition cursor-pointer">
-                            {{ msg.email }}
+                        <td class="py-4 px-4">
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to={{ msg.email }}&su=Contato System Gym: Resposta para {{ msg.nome }}"
+                                target="_blank"
+                                class="hover:text-yellow-500 text-gray-300 transition border-b border-dotted border-gray-600 hover:border-yellow-500 pb-0.5"
+                                title="Clique para abrir o Gmail">
+                                {{ msg.email }}
+                            </a>
                         </td>
 
                         <td class="py-4 px-4 text-sm text-gray-400 leading-relaxed min-w-[300px] whitespace-normal">
