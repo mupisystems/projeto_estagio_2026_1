@@ -11,4 +11,6 @@ urlpatterns = [
     path('logout/', LogoutView.as_view(next_page='landpage'), name='logout'),
 
     path('painel/', views.painel_mensagens, name='painel'),
+
+    path('mensagem/<int:id>/marcar_como_respondido', views.marcar_respondido, name='marcar_respondido'),
 ]

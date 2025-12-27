@@ -6,6 +6,8 @@ class Mensagem(models.Model):
     email = models.EmailField()
     texto = models.TextField()
     data_envio = models.DateTimeField(auto_now_add=True)
+    #Admin gerencia quem ja foi respondido
+    respondido = models.BooleanField(default=False)
 
     def __str__(self):
         return self.nome

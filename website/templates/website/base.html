@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM GYM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Ajuste fino para o amarelo da marca se quiser mudar depois */
+        :root { --brand-yellow: #fbbf24; }
+    </style>
+</head>
+<body class="bg-gray-900 font-sans flex flex-col min-h-screen">
+
+    <nav class="bg-black border-b-2 border-yellow-500 p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="{% url 'landpage' %}" class="text-2xl font-black tracking-tighter text-white uppercase italic">
+                <span class="text-yellow-500">SYSTEM</span> GYM
+            </a>
+
+            <div class="space-x-6 font-bold text-sm uppercase tracking-wider flex items-center">
+                <a href="{% url 'landpage' %}" class="text-white hover:text-yellow-500 transition">Início</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'painel' %}" class="text-white hover:text-yellow-500 transition">Painel Admin</a>
+                    <div class="inline-flex items-center ml-4 border-l border-gray-700 pl-4">
+                         <span class="text-yellow-500 text-xs mr-3 lowercase"> Let's go, {{ user.username }}</span>
+                        <form action="{% url 'logout' %}" method="post" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs transition uppercase">Sair</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-black text-center p-8 mt-auto border-t-2 border-yellow-500">
+        <div class="container mx-auto text-gray-400 uppercase text-sm tracking-widest">
+            <p class="font-black text-white mb-2"><span class="text-yellow-500">SYSTEM</span> GYM</p>
+            <p>&copy; 2026 - Desafie seus limites.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

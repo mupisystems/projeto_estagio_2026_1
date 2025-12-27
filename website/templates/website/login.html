@@ -1,6 +1,48 @@
-<h2>Login</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Entrar</button>
-</form>
+{% extends 'website/base.html' %}
+
+{% block content %}
+<div class="flex justify-center items-center py-20 bg-gray-900 min-h-[80vh]">
+
+    <div class="w-full max-w-md bg-black p-10 rounded-sm shadow-2xl border-2 border-yellow-500 relative">
+
+        <div class="absolute top-0 left-0 w-full h-1 bg-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.5)]"></div>
+
+        <h2 class="text-3xl font-black text-center text-white uppercase italic mb-8 tracking-tighter">
+            <span class="text-yellow-500">System</span> Admin
+        </h2>
+
+        {% if form.errors %}
+            <div class="mb-6 p-4 bg-red-900/50 border-l-4 border-red-500 text-red-200 text-sm font-bold">
+                <p>Usuário ou senha incorretos.</p>
+            </div>
+        {% endif %}
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <div>
+                <label for="id_username" class="block text-yellow-500 text-xs font-black uppercase tracking-widest mb-2">
+                    Usuário
+                </label>
+                <input type="text" name="username" id="id_username" required
+                       class="w-full bg-zinc-900 text-white border-2 border-zinc-700 focus:border-yellow-500 px-4 py-3 rounded-sm outline-none transition duration-300 placeholder-gray-600"
+                       placeholder="Digite seu usuário">
+            </div>
+
+            <div>
+                <label for="id_password" class="block text-yellow-500 text-xs font-black uppercase tracking-widest mb-2">
+                    Senha
+                </label>
+                <input type="password" name="password" id="id_password" required
+                       class="w-full bg-zinc-900 text-white border-2 border-zinc-700 focus:border-yellow-500 px-4 py-3 rounded-sm outline-none transition duration-300 placeholder-gray-600"
+                       placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="w-full bg-yellow-500 text-black font-black uppercase tracking-widest py-4 rounded-sm hover:bg-white hover:text-black transition duration-300 shadow-lg shadow-yellow-500/20 mt-6">
+                Acessar Painel &raquo;
+            </button>
+
+        </form>
+    </div>
+</div>
+{% endblock %}
