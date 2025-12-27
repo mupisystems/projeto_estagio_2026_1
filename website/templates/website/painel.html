@@ -1,24 +1,26 @@
 {% extends 'website/base.html' %}
 
 {% block content %}
-<div class="container mx-auto py-10 px-4">
-    <div class="bg-black p-8 rounded-sm shadow-2xl border-2 border-yellow-500">
+<div class="container mx-auto py-6 md:py-10 px-4">
+
+    <div class="bg-black p-4 md:p-8 rounded-sm shadow-2xl border-2 border-yellow-500">
+
         <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-gray-800 pb-4">
-            <h2 class="text-3xl font-black text-white uppercase italic tracking-tighter">
+            <h2 class="text-2xl md:text-3xl font-black text-white uppercase italic tracking-tighter text-center md:text-left">
                 <span class="text-yellow-500">Caixa de</span> Entrada
             </h2>
-            <span class="text-sm font-bold text-gray-400 mt-2 md:mt-0 uppercase tracking-widest">
+            <span class="text-xs md:text-sm font-bold text-gray-400 mt-2 md:mt-0 uppercase tracking-widest">
                 Total: <span class="text-white">{{ mensagens.paginator.count }}</span> mensagens
             </span>
         </div>
 
         <div class="overflow-x-auto mb-6">
-            <table class="min-w-full text-left">
+            <table class="min-w-full text-left whitespace-nowrap">
                 <thead class="bg-zinc-900 uppercase tracking-wider">
                     <tr>
                         <th class="py-4 px-4 text-xs font-bold text-yellow-500">Nome</th>
                         <th class="py-4 px-4 text-xs font-bold text-yellow-500">E-mail</th>
-                        <th class="py-4 px-4 text-xs font-bold text-yellow-500 w-1/3">Mensagem</th>
+                        <th class="py-4 px-4 text-xs font-bold text-yellow-500 w-1/3 whitespace-normal">Mensagem</th>
                         <th class="py-4 px-4 text-xs font-bold text-yellow-500">Data</th>
                         <th class="py-4 px-4 text-xs font-bold text-yellow-500">Status</th>
                         <th class="py-4 px-4 text-xs font-bold text-yellow-500">Ação</th>
@@ -32,7 +34,8 @@
                         <td class="py-4 px-4 hover:text-yellow-500 transition cursor-pointer">
                             {{ msg.email }}
                         </td>
-                        <td class="py-4 px-4 text-sm text-gray-400 leading-relaxed min-w-[300px]">
+
+                        <td class="py-4 px-4 text-sm text-gray-400 leading-relaxed min-w-[300px] whitespace-normal">
                             <div id="short-text-{{ msg.id }}" class="block">
                                 {{ msg.texto|truncatechars:45 }}
                                 {% if msg.texto|length > 45 %}
@@ -50,6 +53,7 @@
                                 </button>
                             </div>
                         </td>
+
                         <td class="py-4 px-4 text-xs font-mono text-gray-500">
                             {{ msg.data_envio|date:"d/m/Y H:i" }}
                         </td>
@@ -88,28 +92,28 @@
             </table>
         </div>
 
-        <div class="flex justify-center items-center space-x-2 mt-8 pt-4 border-t border-gray-800">
+        <div class="flex flex-wrap justify-center items-center gap-2 mt-8 pt-4 border-t border-gray-800">
             {% if mensagens.has_previous %}
-                <a href="?page={{ mensagens.previous_page_number }}" class="px-4 py-2 bg-zinc-800 text-white border border-zinc-700 hover:border-yellow-500 hover:text-yellow-500 rounded-sm text-sm font-bold uppercase transition">
-                    &laquo; Anterior
+                <a href="?page={{ mensagens.previous_page_number }}" class="px-4 py-2 bg-zinc-800 text-white border border-zinc-700 hover:border-yellow-500 hover:text-yellow-500 rounded-sm text-xs md:text-sm font-bold uppercase transition">
+                    &laquo; Ant
                 </a>
             {% else %}
-                <span class="px-4 py-2 bg-black text-zinc-700 border border-zinc-900 rounded-sm text-sm font-bold uppercase cursor-not-allowed">
-                    &laquo; Anterior
+                <span class="px-4 py-2 bg-black text-zinc-700 border border-zinc-900 rounded-sm text-xs md:text-sm font-bold uppercase cursor-not-allowed">
+                    &laquo; Ant
                 </span>
             {% endif %}
 
-            <span class="text-sm text-gray-400 font-mono mx-4">
-                Página <span class="text-yellow-500 font-bold">{{ mensagens.number }}</span> de {{ mensagens.paginator.num_pages }}
+            <span class="text-xs md:text-sm text-gray-400 font-mono mx-2">
+                Pág <span class="text-yellow-500 font-bold">{{ mensagens.number }}</span>/{{ mensagens.paginator.num_pages }}
             </span>
 
             {% if mensagens.has_next %}
-                <a href="?page={{ mensagens.next_page_number }}" class="px-4 py-2 bg-zinc-800 text-white border border-zinc-700 hover:border-yellow-500 hover:text-yellow-500 rounded-sm text-sm font-bold uppercase transition">
-                    Próxima &raquo;
+                <a href="?page={{ mensagens.next_page_number }}" class="px-4 py-2 bg-zinc-800 text-white border border-zinc-700 hover:border-yellow-500 hover:text-yellow-500 rounded-sm text-xs md:text-sm font-bold uppercase transition">
+                    Prox &raquo;
                 </a>
             {% else %}
-                <span class="px-4 py-2 bg-black text-zinc-700 border border-zinc-900 rounded-sm text-sm font-bold uppercase cursor-not-allowed">
-                    Próxima &raquo;
+                <span class="px-4 py-2 bg-black text-zinc-700 border border-zinc-900 rounded-sm text-xs md:text-sm font-bold uppercase cursor-not-allowed">
+                    Prox &raquo;
                 </span>
             {% endif %}
         </div>
