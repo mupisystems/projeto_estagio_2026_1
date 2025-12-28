@@ -7,7 +7,8 @@ from django.conf import settings
 from .forms import MensagemForm
 from .models import Mensagem
 
-
+#Renderiza a página inicial (Landing Page) e gerencia o ciclo do formulário de contato
+#Valida os dados, salva a mensagem, dispara o e-mail de confirmação e retorna feedback visual
 def landpage(request):
     if request.method == 'POST':
         form = MensagemForm(request.POST)
@@ -47,6 +48,8 @@ def landpage(request):
     return render(request, "website/landpage.html", {'form': form})
 
 
+#Funcao retornando renderizacao do html do painel
+#Contem as mensagens paginadas para facilitar visualizacao e organizar o conteudo
 @login_required(login_url='login')
 def painel_mensagens(request):
     lista_mensagens = Mensagem.objects.all().order_by('-data_envio')
@@ -55,6 +58,8 @@ def painel_mensagens(request):
     page_obj = paginator.get_page(page_number)
     return render(request, 'website/painel.html', {'mensagens': page_obj})
 
+#Encontra uma mensagem pelo seu id e modifica o status de seu atributo respondido
+#Funcao chamada quando o admin atende uma mensagem no painel
 @login_required(login_url='login')
 def marcar_respondido(request, id):
     mensagem = get_object_or_404(Mensagem, id=id)

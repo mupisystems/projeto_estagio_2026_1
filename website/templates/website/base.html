@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SYSTEM GYM</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
     <style>
         :root { --brand-yellow: #fbbf24; }
     </style>
@@ -29,6 +31,7 @@
             <div class="hidden md:flex space-x-6 font-bold text-sm uppercase tracking-wider items-center">
                 <a href="{% url 'landpage' %}" class="text-white hover:text-yellow-500 transition">Início</a>
 
+                {# Lógica de Autenticação: Só mostra painel se logado #}
                 {% if user.is_authenticated %}
                     <a href="{% url 'painel' %}" class="text-white hover:text-yellow-500 transition">Painel Admin</a>
 
@@ -62,7 +65,6 @@
             </div>
         </div>
     </nav>
-
     <main class="flex-grow">
         {% block content %}
         {% endblock %}

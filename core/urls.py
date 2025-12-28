@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+#url sem prefixo delega a responsabilidade para o urls.py do app
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('website.urls')),

@@ -11,14 +11,17 @@
             <span class="text-yellow-500">System</span> Admin
         </h2>
 
+        {# Feedback de Erro: Só é renderizado se o Django detectar falha na autenticação #}
         {% if form.errors %}
-            <div class="mb-6 p-4 bg-red-900/50 border-l-4 border-red-500 text-red-200 text-sm font-bold">
-                <p>Usuário ou senha incorretos.</p>
+            <div class="mb-6 p-4 bg-red-900/50 border-l-4 border-red-500 text-red-200 text-sm font-bold animate-pulse">
+                <p>Acesso Negado: Usuário ou senha incorretos.</p>
             </div>
         {% endif %}
 
         <form method="post" class="space-y-6">
+            {# Segurança: Token obrigatório do Django para prevenir ataques CSRF (Cross-Site Request Forgery) #}
             {% csrf_token %}
+
             <div>
                 <label for="id_username" class="block text-yellow-500 text-xs font-black uppercase tracking-widest mb-2">
                     Usuário
@@ -27,6 +30,7 @@
                        class="w-full bg-zinc-900 text-white border-2 border-zinc-700 focus:border-yellow-500 px-4 py-3 rounded-sm outline-none transition duration-300 placeholder-gray-600"
                        placeholder="Digite seu usuário">
             </div>
+
             <div>
                 <label for="id_password" class="block text-yellow-500 text-xs font-black uppercase tracking-widest mb-2">
                     Senha
