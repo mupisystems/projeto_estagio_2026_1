@@ -28,13 +28,13 @@ O **System Gym** é uma solução web completa desenvolvida para academias de al
 
 ---
 
-## 🛠 Tecnologias Utilizadas
+~~## 🛠 Tecnologias Utilizadas
 
 * **Backend:** [Python](https://www.python.org/) e [Django](https://www.djangoproject.com/)
-* **Frontend:** HTML5, CSS3, [Tailwind CSS](https://tailwindcss.com/) (via CDN)
+* **Frontend**: HTML5, CSS3, Tailwind CSS e Alpine.js (Interatividade e Carrossel)
 * **Banco de Dados:** SQLite (Padrão do Django)
 * **Autenticação:** Django Auth System
-* **Ferramentas:** Git, PyCharm
+* **Ferramentas:** Git, PyCharm~~
 
 
 ## 📦 Como Rodar a Aplicação

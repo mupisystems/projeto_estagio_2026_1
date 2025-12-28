@@ -142,8 +142,89 @@
         </div>
     </div>
 </section>
+<section class="py-10 md:py-20 bg-black overflow-hidden" x-data="{
+    active: 1,
+    plans: [
+        { name: 'Mensal', price: '119', period: '', desc: ['Acesso Total', 'Sem Fidelidade'], style: 'zinc' },
+        { name: 'Trimestral', price: '99', period: '/mês', desc: ['Avaliação Física', 'Plano de Treino'], style: 'zinc' },
+        { name: 'Semestral', price: '89', period: '/mês', desc: ['Brinde Camiseta', 'App Exclusivo'], style: 'zinc' },
+        { name: 'Anual', price: '79', period: '/mês', desc: ['Congelamento 30 dias', 'Menor Preço'], style: 'zinc' },
+        { name: 'Corporativo', price: 'CONVÊNIOS', period: '', desc: ['Aceitamos TotalPass', 'Aceitamos Gympass'], style: 'yellow' }
+    ],
+    scrollTo(index) {
+        this.active = index;
+        const container = this.$refs.container;
+        const card = container.children[index];
+        container.scrollTo({
+            left: card.offsetLeft - (container.offsetWidth / 2) + (card.offsetWidth / 2),
+            behavior: 'smooth'
+        });
+    }
+}" x-init="setTimeout(() => scrollTo(2), 100)">
 
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-black uppercase text-center mb-12 text-white tracking-wider">
+            Nossos <span class="text-yellow-500">Planos</span>
+        </h2>
 
+        <div class="relative">
+            <div x-ref="container"
+                 class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar pb-8 gap-6 items-center px-[15%] md:px-[35%]">
+
+                <template x-for="(plan, index) in plans" :key="index">
+                    <div class="snap-center shrink-0 transition-all duration-500 ease-in-out"
+                         :class="active === index ? 'scale-110 z-10' : 'scale-90 opacity-40 blur-[1px]'">
+
+                        <div @click="scrollTo(index)"
+                             class="w-[280px] md:w-[320px] p-10 rounded-sm transition-all border-b-8 shadow-2xl"
+                             :class="plan.style === 'yellow' ? 'bg-yellow-500 border-black' : 'bg-zinc-900 border-yellow-500'">
+
+                            <h3 class="font-black uppercase text-2xl mb-2"
+                                :class="plan.style === 'yellow' ? 'text-black' : 'text-white'" x-text="plan.name"></h3>
+
+                            <div class="font-black mb-8" :class="plan.style === 'yellow' ? 'text-black' : 'text-yellow-500'">
+                                <template x-if="plan.name !== 'Corporativo'">
+                                    <span>
+                                        <span class="text-sm">R$</span>
+                                        <span class="text-5xl" x-text="plan.price"></span>
+                                        <span class="text-sm" x-text="plan.period"></span>
+                                    </span>
+                                </template>
+                                <template x-if="plan.name === 'Corporativo'">
+                                    <span class="text-3xl uppercase tracking-tighter" x-text="plan.price"></span>
+                                </template>
+                            </div>
+
+                            <ul class="space-y-4 mb-2" :class="plan.style === 'yellow' ? 'text-black' : 'text-gray-400'">
+                                <template x-for="item in plan.desc">
+                                    <li class="flex items-center gap-3 text-sm font-bold uppercase italic">
+                                        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                                        </svg>
+                                        <span x-text="item"></span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="flex justify-center gap-2 mt-4">
+                <template x-for="(plan, index) in plans" :key="index">
+                    <button @click="scrollTo(index)"
+                            class="h-2 transition-all duration-300 rounded-full"
+                            :class="active === index ? 'w-8 bg-yellow-500' : 'w-2 bg-zinc-700'"></button>
+                </template>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
 <section id="formulario" class="py-10 md:py-20 bg-yellow-500 text-black">
     <div class="container mx-auto px-6 max-w-4xl">
 
