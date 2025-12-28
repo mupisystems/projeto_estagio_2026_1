@@ -1,0 +1,334 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="relative h-[70vh] bg-black overflow-hidden">
+    <div class="carousel-item absolute inset-0 transition-opacity duration-1000 opacity-0">
+        <img src="{% static 'images/fotoAcademia1.png' %}" alt="Fachada da academia" class="w-full h-full object-cover opacity-50">
+    </div>
+    <div class="carousel-item absolute inset-0 transition-opacity duration-1000 opacity-0">
+        <img src="{% static 'images/fotoAcademia2.png' %}" alt="Equipamentos" class="w-full h-full object-cover opacity-50">
+    </div>
+    <div class="carousel-item absolute inset-0 transition-opacity duration-1000 opacity-0">
+        <img src="{% static 'images/fotoAcademia3.png' %}" alt="Equipamentos extra" class="w-full h-full object-cover opacity-50">
+    </div>
+
+    <div class="absolute inset-0 flex flex-col justify-center items-center z-10 bg-black bg-opacity-40 px-4">
+        <h1 class="text-4xl md:text-8xl font-black text-white uppercase italic tracking-tighter mb-4 text-center">
+            <span class="text-yellow-500">SYSTEM</span> GYM
+        </h1>
+        <p class="text-sm md:text-xl text-gray-200 uppercase tracking-[0.3em] font-bold text-center">
+            Construa sua melhor versão
+        </p>
+    </div>
+</section>
+
+
+<section class="py-10 md:py-20 bg-yellow-500 text-black">
+    <div class="container mx-auto px-6">
+
+        <h2 class="text-3xl md:text-4xl font-black uppercase italic mb-8 tracking-tight text-center">
+            O Sistema Definitivo de Treino
+        </h2>
+
+        <div class="max-w-4xl mx-auto text-lg font-medium leading-relaxed space-y-6 text-left md:text-justify">
+            <p>
+                A <strong>SYSTEM GYM</strong> transcende o conceito tradicional de academia. Não somos apenas um espaço para levantar pesos; somos um <strong>laboratório de alta performance</strong> dedicado a quem recusa a mediocridade. Aqui, unimos equipamentos de última geração a uma metodologia validada, onde a ciência do esporte encontra a brutalidade do treino sério.
+            </p>
+            <p>
+                Nossa infraestrutura foi forjada para o atleta moderno: ambiente 100% climatizado, uma <strong>zona de pesos livres hardcore</strong> para quem gosta do ferro, e máquinas biomecânicas de precisão. Cada metro quadrado deste espaço foi projetado com um único propósito: levar o seu corpo ao limite e extrair o máximo de cada fibra muscular.
+            </p>
+
+            <div class="mt-8 bg-black p-6 md:p-8 rounded-sm shadow-xl border-l-4 border-white text-white text-left">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-yellow-500 font-black uppercase text-xl mb-4 flex items-center gap-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Localização
+                        </h3>
+                        <p class="text-gray-300 font-bold uppercase tracking-wide">
+                            Av. dos Atletas, 1000<br>
+                            Centro - Montes Claros, MG
+                        </p>
+                        <p class="text-sm text-gray-500 mt-2">Estacionamento gratuito no local.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-yellow-500 font-black uppercase text-xl mb-4 flex items-center gap-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Horário de Operação
+                        </h3>
+                        <ul class="text-gray-300 space-y-1 font-bold uppercase tracking-wide text-sm md:text-base">
+                            <li class="flex justify-between border-b border-gray-800 pb-1">
+                                <span>Seg - Sex:</span> <span>05:00 - 23:00</span>
+                            </li>
+                            <li class="flex justify-between border-b border-gray-800 pb-1 pt-1">
+                                <span>Sábado:</span> <span>08:00 - 18:00</span>
+                            </li>
+                            <li class="flex justify-between pt-1">
+                                <span>Domingo:</span> <span>09:00 - 14:00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="py-10 md:py-20 bg-black text-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-black uppercase text-center mb-12 text-yellow-500 tracking-wider">O que dizem os membros</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-gray-900 p-8 border-l-4 border-yellow-500 rounded-sm">
+                <div class="flex text-yellow-500 mb-4">★★★★★</div>
+                <p class="italic text-gray-300 mb-6">"A estrutura é insana. Nunca vi equipamentos tão bons na região. O ambiente te empurra pra treinar pesado."</p>
+                <p class="font-bold uppercase text-sm text-yellow-500">- Carlos M.</p>
+            </div>
+            <div class="bg-gray-900 p-8 border-l-4 border-yellow-500 rounded-sm">
+                <div class="flex text-yellow-500 mb-4">★★★★★</div>
+                <p class="italic text-gray-300 mb-6">"Mudei meu corpo em 3 meses seguindo o sistema deles. Os profissionais realmente sabem o que fazem."</p>
+                <p class="font-bold uppercase text-sm text-yellow-500">- Ana Paula S.</p>
+            </div>
+            <div class="bg-gray-900 p-8 border-l-4 border-yellow-500 rounded-sm">
+                <div class="flex text-yellow-500 mb-4">★★★★☆</div>
+                <p class="italic text-gray-300 mb-6">"Academia top, limpa e organizada. O horário estendido me ajuda muito a não perder treino."</p>
+                <p class="font-bold uppercase text-sm text-yellow-500">- Roberto F.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="py-10 md:py-20 bg-zinc-900">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-black uppercase text-center mb-12 text-white tracking-wider">
+            Nossos <span class="text-yellow-500">Especialistas</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="bg-black group hover:bg-yellow-500 transition duration-300 overflow-hidden rounded-sm">
+                <img src="{% static 'images/fotoFuncionario1.png' %}" alt="Treinador">
+                <div class="p-6 text-center group-hover:text-black">
+                    <h3 class="text-xl font-bold text-white uppercase mb-2 group-hover:text-black">Marcos "Titã"</h3>
+                    <p class="text-yellow-500 text-sm font-bold mb-4 group-hover:text-black">Head Coach / Musculação</p>
+                    <p class="text-gray-400 text-sm group-hover:text-gray-900">10 anos de experiência. Especialista em hipertrofia e força. Formado em Ed. Física.</p>
+                </div>
+            </div>
+            <div class="bg-black group hover:bg-yellow-500 transition duration-300 overflow-hidden rounded-sm">
+                <img src="{% static 'images/fotoFuncionario2.png' %}" alt="Treinadora">
+                <div class="p-6 text-center group-hover:text-black">
+                    <h3 class="text-xl font-bold text-white uppercase mb-2 group-hover:text-black">Julia Costa</h3>
+                    <p class="text-yellow-500 text-sm font-bold mb-4 group-hover:text-black">Funcional & Performance</p>
+                    <p class="text-gray-400 text-sm group-hover:text-gray-900">Pós-graduada em Fisiologia. Foco em condicionamento atlético e prevenção de lesões.</p>
+                </div>
+            </div>
+            <div class="bg-black group hover:bg-yellow-500 transition duration-300 overflow-hidden rounded-sm">
+                <img src="{% static 'images/fotoFuncionario3.png' %}" alt="Nutricionista">
+                <div class="p-6 text-center group-hover:text-black">
+                    <h3 class="text-xl font-bold text-white uppercase mb-2 group-hover:text-black">Dr. Renato Lima</h3>
+                    <p class="text-yellow-500 text-sm font-bold mb-4 group-hover:text-black">Nutrição Esportiva</p>
+                    <p class="text-gray-400 text-sm group-hover:text-gray-900">Especialista em emagrecimento e ganho de massa. O combustível certo para o seu treino.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="py-10 md:py-20 bg-black overflow-hidden" x-data="{
+    active: 1,
+    plans: [
+        { name: 'Mensal', price: '119', period: '', desc: ['Acesso Total', 'Sem Fidelidade'], style: 'zinc' },
+        { name: 'Trimestral', price: '99', period: '/mês', desc: ['Avaliação Física', 'Plano de Treino'], style: 'zinc' },
+        { name: 'Semestral', price: '89', period: '/mês', desc: ['Brinde Camiseta', 'App Exclusivo'], style: 'zinc' },
+        { name: 'Anual', price: '79', period: '/mês', desc: ['Congelamento 30 dias', 'Menor Preço'], style: 'zinc' },
+        { name: 'Corporativo', price: 'CONVÊNIOS', period: '', desc: ['Aceitamos TotalPass', 'Aceitamos Gympass'], style: 'yellow' }
+    ],
+    scrollTo(index) {
+        this.active = index;
+        const container = this.$refs.container;
+        const card = container.children[index];
+        container.scrollTo({
+            left: card.offsetLeft - (container.offsetWidth / 2) + (card.offsetWidth / 2),
+            behavior: 'smooth'
+        });
+    }
+}" x-init="setTimeout(() => scrollTo(2), 100)">
+
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-black uppercase text-center mb-12 text-white tracking-wider">
+            Nossos <span class="text-yellow-500">Planos</span>
+        </h2>
+
+        <div class="relative">
+            <div x-ref="container"
+                 class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar pb-8 gap-6 items-center px-[15%] md:px-[35%]">
+
+                <template x-for="(plan, index) in plans" :key="index">
+                    <div class="snap-center shrink-0 transition-all duration-500 ease-in-out"
+                         :class="active === index ? 'scale-110 z-10' : 'scale-90 opacity-40 blur-[1px]'">
+
+                        <div @click="scrollTo(index)"
+                             class="w-[280px] md:w-[320px] p-10 rounded-sm transition-all border-b-8 shadow-2xl"
+                             :class="plan.style === 'yellow' ? 'bg-yellow-500 border-black' : 'bg-zinc-900 border-yellow-500'">
+
+                            <h3 class="font-black uppercase text-2xl mb-2"
+                                :class="plan.style === 'yellow' ? 'text-black' : 'text-white'" x-text="plan.name"></h3>
+
+                            <div class="font-black mb-8" :class="plan.style === 'yellow' ? 'text-black' : 'text-yellow-500'">
+                                <template x-if="plan.name !== 'Corporativo'">
+                                    <span>
+                                        <span class="text-sm">R$</span>
+                                        <span class="text-5xl" x-text="plan.price"></span>
+                                        <span class="text-sm" x-text="plan.period"></span>
+                                    </span>
+                                </template>
+                                <template x-if="plan.name === 'Corporativo'">
+                                    <span class="text-3xl uppercase tracking-tighter" x-text="plan.price"></span>
+                                </template>
+                            </div>
+
+                            <ul class="space-y-4 mb-2" :class="plan.style === 'yellow' ? 'text-black' : 'text-gray-400'">
+                                <template x-for="item in plan.desc">
+                                    <li class="flex items-center gap-3 text-sm font-bold uppercase italic">
+                                        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                                        </svg>
+                                        <span x-text="item"></span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="flex justify-center gap-2 mt-4">
+                <template x-for="(plan, index) in plans" :key="index">
+                    <button @click="scrollTo(index)"
+                            class="h-2 transition-all duration-300 rounded-full"
+                            :class="active === index ? 'w-8 bg-yellow-500' : 'w-2 bg-zinc-700'"></button>
+                </template>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+
+<section id="formulario" class="py-10 md:py-20 bg-yellow-500 text-black">
+    <div class="container mx-auto px-6 max-w-4xl">
+
+        <h2 class="text-3xl md:text-4xl font-black uppercase italic text-center mb-8 tracking-tight">Comece Sua Jornada</h2>
+
+        {# Lógica Django: Verifica se o usuário é admin/staff #}
+        {% if user.is_authenticated %}
+
+            <div class="bg-black p-6 md:p-12 rounded-sm shadow-2xl border-4 border-black text-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-yellow-500 opacity-0 group-hover:opacity-5 transition duration-500"></div>
+
+                <h3 class="text-2xl md:text-3xl font-black text-white uppercase mb-4 tracking-wider">
+                    Olá, <span class="text-yellow-500">{{ user.username }}</span>!
+                </h3>
+
+                <p class="text-gray-300 text-base md:text-lg mb-8 font-medium">
+                    Você está logado no sistema. Não é necessário preencher formulários.<br class="hidden md:inline">
+                    Verifique as novas mensagens dos alunos agora mesmo.
+                </p>
+
+                <a href="{% url 'painel' %}"
+                    class="relative z-10 inline-block bg-yellow-500 text-black font-black uppercase tracking-widest px-8 py-4 rounded-sm hover:bg-white hover:text-black transition duration-300 text-sm md:text-lg shadow-lg shadow-yellow-500/20">
+                    ACESSAR PAINEL ADMINISTRATIVO &raquo;
+                </a>
+            </div>
+
+        {% else %}
+
+            <p class="text-center text-lg font-medium mb-12">Dúvidas ou agendamento de aula experimental? Preencha abaixo e entraremos em contato.</p>
+
+            <div class="bg-black p-6 md:p-10 rounded-sm shadow-2xl">
+
+                {# Flash Messages: Feedback visual de sucesso após envio #}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="mb-6 bg-green-900/20 border-l-4 border-green-500 p-4 flex items-center shadow-lg animate-pulse">
+                            <div class="text-green-500 mr-4">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-green-500 uppercase tracking-wider text-sm md:text-base">Confirmado</h4>
+                                <p class="text-green-100 text-xs md:text-sm font-bold">{{ message }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post" action="#formulario">
+                    {% csrf_token %}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="{{ form.nome.id_for_label }}" class="block text-yellow-500 text-sm font-bold mb-2 uppercase">Seu Nome</label>
+                            <input type="text" name="{{ form.nome.name }}" id="{{ form.nome.id_for_label }}" required
+                                   class="w-full bg-gray-900 text-white border-2 border-gray-800 focus:border-yellow-500 px-4 py-3 rounded-sm outline-none transition">
+                             {% if form.nome.errors %}<p class="text-red-500 text-xs mt-1">{{ form.nome.errors.0 }}</p>{% endif %}
+                        </div>
+                         <div>
+                            <label for="{{ form.email.id_for_label }}" class="block text-yellow-500 text-sm font-bold mb-2 uppercase">Seu E-mail</label>
+                            <input type="email" name="{{ form.email.name }}" id="{{ form.email.id_for_label }}" required
+                                   class="w-full bg-gray-900 text-white border-2 border-gray-800 focus:border-yellow-500 px-4 py-3 rounded-sm outline-none transition">
+                            {% if form.email.errors %}<p class="text-red-500 text-xs mt-1">{{ form.email.errors.0 }}</p>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label for="{{ form.texto.id_for_label }}" class="block text-yellow-500 text-sm font-bold mb-2 uppercase">Sua Mensagem / Dúvida</label>
+                        <textarea name="{{ form.texto.name }}" id="{{ form.texto.id_for_label }}" rows="5" required
+                                  class="w-full bg-gray-900 text-white border-2 border-gray-800 focus:border-yellow-500 px-4 py-3 rounded-sm outline-none transition"></textarea>
+                        {% if form.texto.errors %}<p class="text-red-500 text-xs mt-1">{{ form.texto.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="w-full md:w-auto bg-yellow-500 text-black font-black uppercase tracking-widest px-10 py-4 rounded-sm hover:bg-white hover:text-black transition duration-300 text-lg shadow-lg shadow-yellow-500/20">
+                            ENVIAR MENSAGEM &raquo;
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        {% endif %}
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const items = document.querySelectorAll('.carousel-item');
+        let currentItem = 0;
+        const totalItems = items.length;
+
+        if (totalItems > 0) {
+            items[0].classList.remove('opacity-0');
+            items[0].classList.add('opacity-100');
+
+            setInterval(() => {
+                items[currentItem].classList.remove('opacity-100');
+                items[currentItem].classList.add('opacity-0');
+
+                currentItem = (currentItem + 1) % totalItems;
+
+                items[currentItem].classList.remove('opacity-0');
+                items[currentItem].classList.add('opacity-100');
+            }, 3000);
+        }
+    });
+</script>
+{% endblock %}

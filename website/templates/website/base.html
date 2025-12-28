@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM GYM</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        :root { --brand-yellow: #fbbf24; }
+    </style>
+</head>
+<body class="bg-gray-900 font-sans flex flex-col min-h-screen">
+
+    <nav class="bg-black border-b-2 border-yellow-500 p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+
+            <a href="{% url 'landpage' %}" class="text-xl md:text-2xl font-black tracking-tighter text-white uppercase italic">
+                <span class="text-yellow-500">SYSTEM</span> GYM
+            </a>
+
+            <button id="mobile-menu-btn" class="md:hidden text-yellow-500 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <div class="hidden md:flex space-x-6 font-bold text-sm uppercase tracking-wider items-center">
+                <a href="{% url 'landpage' %}" class="text-white hover:text-yellow-500 transition">Início</a>
+
+                {# Lógica de Autenticação: Só mostra painel se logado #}
+                {% if user.is_authenticated %}
+                    <a href="{% url 'painel' %}" class="text-white hover:text-yellow-500 transition">Painel Admin</a>
+
+                    <div class="inline-flex items-center ml-4 border-l border-gray-700 pl-4">
+                        <form action="{% url 'logout' %}" method="post" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs transition uppercase font-bold">
+                                Sair
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-gray-800 absolute top-full left-0 w-full shadow-xl">
+            <div class="flex flex-col p-4 space-y-4 font-bold text-sm uppercase tracking-wider text-center">
+                <a href="{% url 'landpage' %}" class="text-white hover:text-yellow-500 py-2 border-b border-gray-800">Início</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'painel' %}" class="text-white hover:text-yellow-500 py-2">Painel Admin</a>
+                    <form action="{% url 'logout' %}" method="post" class="inline-block mt-2">
+                        {% csrf_token %}
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white px-4 py-3 rounded text-xs transition uppercase font-bold">
+                            Sair do Sistema
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-yellow-500 hover:text-white py-2">Área Restrita (Login)</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main class="flex-grow">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-black text-center p-6 md:p-8 mt-auto border-t-2 border-yellow-500">
+        <div class="container mx-auto text-gray-400 uppercase text-xs md:text-sm tracking-widest">
+            <p class="font-black text-white mb-2 text-base md:text-lg">
+                <span class="text-yellow-500">SYSTEM</span> GYM
+            </p>
+            <p>&copy; 2025 - João Gabriel do Carmo Brito</p>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
