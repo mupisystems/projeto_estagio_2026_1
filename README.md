@@ -4,9 +4,10 @@
 
 ## 📖 Sobre o Projeto
 
-O **System Gym** é uma solução web completa desenvolvida para academias de alta performance. O projeto consiste em duas partes principais integradas:
+O **System Gym** é uma solução web completa desenvolvida para academias de alta performance. O projeto consiste em três pilares integrados:
 1.  **Landing Page Institucional:** Uma vitrine moderna, responsiva e agressiva (estilo "Dark Mode") para apresentar a academia, seus diferenciais e capturar novos alunos.
-2.  **Painel Administrativo (CRM):** Um sistema restrito para gestão de mensagens e leads, permitindo que a administração da academia responda rapidamente aos interessados.
+2.  **Painel Administrativo Personalizado (CRM):** Um dashboard exclusivo para a equipe de vendas gerenciar leads e responder mensagens de forma ágil.
+3.  **Interface Administrativa Nativa (Django Admin):** Configuração avançada do painel nativo do Django para superusuários, permitindo controle total sobre o banco de dados, gestão de usuários e auditoria do sistema com filtros e buscas personalizadas.
 
 ---
 
@@ -14,10 +15,11 @@ O **System Gym** é uma solução web completa desenvolvida para academias de al
 
 ### 🌐 Área Pública (Landing Page)
 * **Design Responsivo:** Layout fluido desenvolvido com **Tailwind CSS**, adaptável para Mobile e Desktop.
-* **Carrossel de Imagens:** Apresentação dinâmica da estrutura da academia.
+* **Carrossel de Planos Interativo:** Exibição horizontal dos preços com navegação fluida, efeitos de destaque e comportamento de *scroll snap* para uma experiência mobile nativa.
+* **Slider Visual:** Apresentação dinâmica e automatizada da estrutura da academia (Banner Principal).
 * **Formulário de Contato Inteligente:** Envio de mensagens com validação e feedback visual instantâneo (mensagens de sucesso) sem recarregar a página (âncoras).
 * **Simulação de E-mail (Console):** Para facilitar o desenvolvimento e testes, os e-mails enviados pelo formulário são exibidos diretamente no **terminal**, simulando o envio real sem necessidade de servidor SMTP.
-* **Seções Informativas:** Sobre nós, Depoimentos, Especialistas e Localização/Horários com links integrados.
+* **Seções Informativas:** Sobre nós, Depoimentos, Especialistas e Localização/Horários.
 
 ### 🔒 Área Administrativa (Painel)
 * **Autenticação Segura:** Sistema de Login/Logout para administradores.
