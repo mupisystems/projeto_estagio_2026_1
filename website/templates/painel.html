@@ -1,0 +1,566 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Painel Administrativo - Tork Bell{% endblock %}
+
+{% block padding_topo %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 md:flex">
+
+    <div class="bg-white border-b border-gray-200 p-4 flex justify-between items-center md:hidden fixed w-full top-0 z-30">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center">
+                <img src="{% static 'img/fav_icon.svg' %}" alt="Icon" class="w-5 h-5 filter brightness-0 invert">
+            </div>
+            <span class="text-lg font-bold text-gray-900">Tork<span class="text-blue-600">Bell</span></span>
+        </div>
+        <button onclick="toggleSidebar()" class="text-gray-600 hover:text-blue-600 focus:outline-none">
+            <i class="fas fa-bars text-2xl"></i>
+        </button>
+    </div>
+
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-gray-900/50 z-30 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out md:static md:h-screen md:sticky md:top-0 overflow-y-auto">
+        <div class="p-6 flex justify-between items-center">
+            <a href="{% url 'landpage' %}" class="inline-flex items-center gap-3 group">
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
+                    <div class="relative w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 text-white rounded-xl flex items-center justify-center shadow-lg">
+                        <img src="{% static 'img/fav_icon.svg' %}" alt="Icon" class="w-5 h-5 filter brightness-0 invert">
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold text-gray-900 tracking-tight">Tork<span class="text-blue-600">Bell</span></span>
+                    <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">Admin</span>
+                </div>
+            </a>
+            <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-red-500">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <nav class="px-4 space-y-2 text-sm font-medium mt-4">
+            <a href="{% url 'painel' %}" class="flex items-center px-4 py-3 rounded-xl transition-all duration-200 group {% if request.resolver_match.url_name == 'painel' %}bg-blue-600 text-white shadow-md{% else %}text-gray-600 hover:bg-gray-50 hover:text-blue-600{% endif %}">
+                <i class="fas fa-inbox w-5 h-5 mr-3 {% if request.resolver_match.url_name == 'painel' %}text-white{% else %}text-gray-400 group-hover:text-blue-600{% endif %}"></i>
+                Mensagens
+                {% if nao_lidas > 0 %}
+                <span class="ml-auto bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">{{ nao_lidas }}</span>
+                {% endif %}
+            </a>
+
+            <a href="{% url 'dashboard' %}" class="flex items-center px-4 py-3 rounded-xl transition-all duration-200 group {% if request.resolver_match.url_name == 'dashboard' %}bg-blue-600 text-white shadow-md{% else %}text-gray-600 hover:bg-gray-50 hover:text-blue-600{% endif %}">
+                <i class="fas fa-chart-pie w-5 h-5 mr-3 {% if request.resolver_match.url_name == 'dashboard' %}text-white{% else %}text-gray-400 group-hover:text-blue-600{% endif %}"></i>
+                Dashboard
+            </a>
+
+            <a href="{% url 'configuracoes' %}" class="flex items-center px-4 py-3 rounded-xl transition-all duration-200 group {% if request.resolver_match.url_name == 'configuracoes' %}bg-blue-600 text-white shadow-md{% else %}text-gray-600 hover:bg-gray-50 hover:text-blue-600{% endif %}">
+                <i class="fas fa-cog w-5 h-5 mr-3 {% if request.resolver_match.url_name == 'configuracoes' %}text-white{% else %}text-gray-400 group-hover:text-blue-600{% endif %}"></i>
+                Configurações
+            </a>
+
+            <div class="pt-4 mt-4 border-t border-gray-100">
+                <a href="{% url 'logout' %}" class="flex items-center px-4 py-3 text-red-600 rounded-xl hover:bg-red-50 transition-colors">
+                    <i class="fas fa-sign-out-alt w-5 h-5 mr-3"></i>
+                    Sair do Sistema
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="flex-1 w-full p-4 pt-20 md:p-8 md:pt-8 overflow-x-hidden">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex justify-between items-center hover:shadow-md transition">
+                <div>
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total</p>
+                    <p class="text-2xl font-bold text-gray-800 mt-1">{{ total }}</p>
+                </div>
+                <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
+                    <i class="fas fa-inbox text-xl"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex justify-between items-center hover:shadow-md transition">
+                <div>
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Pendentes</p>
+                    <p class="text-2xl font-bold text-gray-800 mt-1">{{ nao_lidas }}</p>
+                </div>
+                <div class="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center text-yellow-600">
+                    <i class="fas fa-envelope text-xl"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex justify-between items-center hover:shadow-md transition">
+                <div>
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Semana</p>
+                    <p class="text-2xl font-bold text-gray-800 mt-1">{{ esta_semana }}</p>
+                </div>
+                <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600">
+                    <i class="fas fa-calendar-week text-xl"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex justify-between items-center hover:shadow-md transition">
+                <div>
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Hoje</p>
+                    <p class="text-2xl font-bold text-gray-800 mt-1">{{ hoje }}</p>
+                </div>
+                <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600">
+                    <i class="fas fa-calendar-day text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Mensagens</h1>
+                <p class="text-gray-500 text-sm mt-1">Gerencie o relacionamento com seus clientes.</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-3 w-full md:w-auto">
+                <form method="GET" class="flex gap-2 w-full md:w-auto">
+                    {% if status_filter %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
+                    {% if periodo_filter %}<input type="hidden" name="periodo" value="{{ periodo_filter }}">{% endif %}
+                    
+                    <div class="relative w-full md:w-64">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </div>
+                        <input type="text" name="busca" value="{{ termo_busca|default:'' }}" 
+                               class="block w-full p-2.5 pl-10 text-sm text-gray-900 border border-gray-200 rounded-xl bg-white focus:ring-blue-500 focus:border-blue-500 transition shadow-sm" 
+                               placeholder="Buscar por nome, email...">
+                    </div>
+                    <button type="submit" class="px-4 py-2.5 text-white bg-blue-600 rounded-xl hover:bg-blue-700 transition shadow-sm font-medium">
+                        <i class="fas fa-search md:hidden"></i>
+                        <span class="hidden md:inline">Buscar</span>
+                    </button>
+                </form>
+                
+                <a href="{% url 'exportar_csv' %}" class="px-4 py-2.5 text-gray-700 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition shadow-sm font-medium flex items-center justify-center">
+                    <i class="fas fa-file-export mr-2 text-gray-400"></i>Exportar
+                </a>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6 overflow-x-auto pb-2 no-scrollbar">
+            <a href="{% url 'painel' %}" class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-full transition whitespace-nowrap {% if not status_filter and not periodo_filter %}bg-gray-900 text-white shadow{% else %}bg-white text-gray-600 border border-gray-200 hover:bg-gray-50{% endif %}">
+                Todas
+            </a>
+            <a href="?status=nao_lida" class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-full transition whitespace-nowrap {% if status_filter == 'nao_lida' %}bg-yellow-100 text-yellow-800 border border-yellow-200{% else %}bg-white text-gray-600 border border-gray-200 hover:bg-gray-50{% endif %}">
+                <span class="w-2 h-2 rounded-full bg-yellow-500 mr-2 animate-pulse"></span> Não lidas
+            </a>
+            <a href="?status=respondida" class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-full transition whitespace-nowrap {% if status_filter == 'respondida' %}bg-green-100 text-green-800 border border-green-200{% else %}bg-white text-gray-600 border border-gray-200 hover:bg-gray-50{% endif %}">
+                <i class="fas fa-check mr-2"></i> Respondidas
+            </a>
+            <a href="?periodo=hoje" class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-full transition whitespace-nowrap {% if periodo_filter == 'hoje' %}bg-purple-100 text-purple-800 border border-purple-200{% else %}bg-white text-gray-600 border border-gray-200 hover:bg-gray-50{% endif %}">
+                Hoje
+            </a>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="p-4 mb-6 text-sm rounded-xl bg-blue-50 text-blue-800 border border-blue-100 flex items-center animate-fadeInUp" role="alert">
+                <i class="fas fa-info-circle mr-2"></i> {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-500">
+                    <thead class="text-xs text-gray-400 uppercase bg-gray-50/50 border-b border-gray-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 w-4">
+                                <input type="checkbox" id="select-all" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
+                            </th>
+                            <th scope="col" class="px-6 py-4">Status</th>
+                            <th scope="col" class="px-6 py-4">Remetente</th>
+                            <th scope="col" class="px-6 py-4">Assunto / Mensagem</th>
+                            <th scope="col" class="px-6 py-4">Data</th>
+                            <th scope="col" class="px-6 py-4 text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        {% for msg in page_obj %}
+                        <tr class="bg-white hover:bg-gray-50 transition-colors {% if msg.status == 'nao_lida' %}bg-blue-50/30{% endif %}">
+                            <td class="px-6 py-4">
+                                <input type="checkbox" name="mensagem_ids" value="{{ msg.id }}" class="mensagem-checkbox w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
+                            </td>
+                            <td class="px-6 py-4">
+                                {% if msg.status == 'nao_lida' %}
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-yellow-100 text-yellow-800 border border-yellow-200">Nova</span>
+                                {% elif msg.status == 'respondida' %}
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-green-100 text-green-800 border border-green-200">Respondida</span>
+                                {% elif msg.status == 'arquivada' %}
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-200">Arquivada</span>
+                                {% else %}
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100">Lida</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="font-bold text-gray-900">{{ msg.nome }}</div>
+                                <div class="text-xs text-gray-400 mt-0.5">{{ msg.email }}</div>
+                            </td>
+                            <td class="px-6 py-4 max-w-xs cursor-pointer group" onclick="verMensagemRapida({{ msg.id }})">
+                                <div class="text-gray-900 font-medium group-hover:text-blue-600 transition-colors truncate">
+                                    {{ msg.assunto|default:"Sem assunto" }}
+                                </div>
+                                <div class="text-xs text-gray-500 truncate mt-1">
+                                    {{ msg.mensagem }}
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-gray-900 font-medium">{{ msg.data_envio|date:"d M" }}</div>
+                                <div class="text-xs text-gray-400">{{ msg.data_envio|date:"H:i" }}</div>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <div class="flex justify-center space-x-1">
+                                    <button onclick="verMensagemRapida({{ msg.id }})" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition" title="Ver">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button onclick="editarMensagemRapida({{ msg.id }})" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg transition" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button onclick="confirmarExclusao({{ msg.id }}, '{{ msg.nome }}')" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Excluir">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="px-6 py-16 text-center">
+                                <div class="bg-gray-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-inbox text-3xl text-gray-300"></i>
+                                </div>
+                                <h3 class="text-gray-900 font-medium mb-1">Nenhuma mensagem encontrada</h3>
+                                <p class="text-gray-500 text-sm">Tente mudar os filtros ou aguarde novos contatos.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if page_obj %}
+            <div class="px-6 py-4 border-t border-gray-200 bg-gray-50/50 flex flex-col md:flex-row justify-between items-center gap-4">
+                
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <span id="selected-count" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded hidden">0</span>
+                    <select id="acao-lote" class="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Ações em massa...</option>
+                        <option value="marcar_lidas">Marcar como lidas</option>
+                        <option value="marcar_respondidas">Marcar como respondidas</option>
+                        <option value="excluir">Excluir selecionadas</option>
+                        <option value="exportar_selecionadas">Exportar CSV</option>
+                    </select>
+                    <button onclick="aplicarAcaoLote()" class="px-4 py-2 text-sm font-medium text-white bg-gray-800 rounded-lg hover:bg-gray-900 transition shadow-sm">
+                        Aplicar
+                    </button>
+                </div>
+
+                {% if page_obj.has_other_pages %}
+                <nav class="flex items-center gap-1">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}{% if termo_busca %}&busca={{ termo_busca }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="px-3 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition">Anterior</a>
+                    {% endif %}
+                    
+                    <span class="text-sm text-gray-500 px-2">
+                        {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                    </span>
+
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}{% if termo_busca %}&busca={{ termo_busca }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="px-3 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition">Próxima</a>
+                    {% endif %}
+                </nav>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+<div id="modalMensagem" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" onclick="fecharModal()"></div>
+    <div class="relative bg-white rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden transform transition-all scale-100">
+        <div class="p-6">
+            <div class="flex justify-between items-start mb-6">
+                <h3 class="text-xl font-bold text-gray-900">Detalhes da Mensagem</h3>
+                <button onclick="fecharModal()" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-red-100 hover:text-red-500 transition"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="modalContent" class="space-y-4 min-h-[200px]"></div>
+            <div class="flex justify-end space-x-3 mt-8 pt-6 border-t border-gray-100">
+                <button onclick="fecharModal()" class="px-5 py-2.5 text-gray-700 font-medium hover:bg-gray-100 rounded-xl transition">Fechar</button>
+                <a id="btnResponder" href="#" class="px-5 py-2.5 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition flex items-center gap-2 shadow-lg shadow-blue-200">
+                    <i class="fas fa-reply"></i> Responder
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalEdicao" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" onclick="fecharModalEdicao()"></div>
+    <div class="relative bg-white rounded-2xl w-full max-w-2xl shadow-2xl">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-900">Editar Registro</h3>
+                <button onclick="fecharModalEdicao()" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <form id="formEdicao" class="space-y-4">
+                <input type="hidden" id="edit_id" name="id">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Nome</label>
+                        <input type="text" id="edit_nome" name="nome" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Email</label>
+                        <input type="email" id="edit_email" name="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Telefone</label>
+                        <input type="text" id="edit_telefone" name="telefone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Status</label>
+                        <select id="edit_status" name="status" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500">
+                            <option value="nao_lida">Não Lida</option>
+                            <option value="lida">Lida</option>
+                            <option value="respondida">Respondida</option>
+                            <option value="arquivada">Arquivada</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Assunto</label>
+                    <input type="text" id="edit_assunto" name="assunto" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Mensagem</label>
+                    <textarea id="edit_mensagem" name="mensagem" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"></textarea>
+                </div>
+            </form>
+            <div class="flex justify-end space-x-3 mt-6 pt-6 border-t border-gray-100">
+                <button onclick="fecharModalEdicao()" class="px-5 py-2.5 text-gray-700 font-medium hover:bg-gray-100 rounded-xl transition">Cancelar</button>
+                <button onclick="salvarEdicao()" class="px-5 py-2.5 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition flex items-center gap-2"><i class="fas fa-save"></i> Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalExclusao" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" onclick="fecharModalExclusao()"></div>
+    <div class="relative bg-white rounded-2xl w-full max-w-sm shadow-2xl p-6 text-center transform scale-100 transition-all">
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+            <i class="fas fa-trash-alt text-2xl text-red-600"></i>
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">Excluir Mensagem?</h3>
+        <p class="text-gray-500 mb-6 text-sm" id="confirmacaoTexto">Esta ação não pode ser desfeita.</p>
+        <div class="flex justify-center gap-3">
+            <button onclick="fecharModalExclusao()" class="px-5 py-2.5 text-gray-700 font-medium bg-gray-100 rounded-xl hover:bg-gray-200 transition">Cancelar</button>
+            <button onclick="confirmarExclusaoFinal()" class="px-5 py-2.5 bg-red-600 text-white font-medium rounded-xl hover:bg-red-700 transition shadow-lg shadow-red-200">Sim, Excluir</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // --- CONFIGURAÇÃO GLOBAL ---
+    const CSRF_TOKEN = '{{ csrf_token }}';
+    let mensagemIdParaExcluir = null;
+
+    // --- INTERFACE (UI) ---
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+
+    function fecharModal() { document.getElementById('modalMensagem').classList.add('hidden'); }
+    function fecharModalEdicao() { document.getElementById('modalEdicao').classList.add('hidden'); }
+    function fecharModalExclusao() { document.getElementById('modalExclusao').classList.add('hidden'); }
+
+    // Fechar modais com tecla ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { fecharModal(); fecharModalEdicao(); fecharModalExclusao(); }
+    });
+
+    // Contador de Checkboxes
+    function atualizarContador() {
+        const count = document.querySelectorAll('.mensagem-checkbox:checked').length;
+        const badge = document.getElementById('selected-count');
+        badge.innerText = `${count} selecionados`;
+        count > 0 ? badge.classList.remove('hidden') : badge.classList.add('hidden');
+    }
+
+    document.getElementById('select-all').addEventListener('change', function(e) {
+        document.querySelectorAll('.mensagem-checkbox').forEach(cb => cb.checked = e.target.checked);
+        atualizarContador();
+    });
+    document.querySelectorAll('.mensagem-checkbox').forEach(cb => cb.addEventListener('change', atualizarContador));
+
+    // --- API & LÓGICA DE NEGÓCIO ---
+
+    // 1. VISUALIZAR (Correção para formato "dd/mm/yyyy às HH:MM")
+    async function verMensagemRapida(id) {
+        document.getElementById('modalMensagem').classList.remove('hidden');
+        const contentDiv = document.getElementById('modalContent');
+        contentDiv.innerHTML = `<div class="flex justify-center py-20"><i class="fas fa-circle-notch fa-spin text-4xl text-blue-600"></i></div>`;
+
+        try {
+            const res = await fetch(`/api/mensagem/${id}/`);
+            if (!res.ok) throw new Error('Erro ao buscar dados');
+            const data = await res.json();
+
+            // --- LÓGICA DE CORREÇÃO DE DATA ---
+            let dataFormatada = data.data_envio; // Valor padrão caso falhe
+
+            if (data.data_envio) {
+                // Procura por números no formato: 31/12/2025 às 02:13
+                // Grupo 1: Dia, Grupo 2: Mês, Grupo 3: Ano, Grupo 4: Hora, Grupo 5: Minuto
+                const partes = data.data_envio.match(/(\d{2})\/(\d{2})\/(\d{4})\s+às\s+(\d{2}):(\d{2})/);
+
+                if (partes) {
+                    const dia = parseInt(partes[1], 10);
+                    const mes = parseInt(partes[2], 10) - 1; 
+                    const ano = parseInt(partes[3], 10);
+                    const hora = parseInt(partes[4], 10);
+                    const min = parseInt(partes[5], 10);
+
+                    const dataObj = new Date(Date.UTC(ano, mes, dia, hora, min));
+
+                    dataFormatada = dataObj.toLocaleString('pt-BR', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                }
+            }
+            // ----------------------------------
+
+            const statusClass = {
+                'nao_lida': 'bg-yellow-100 text-yellow-800',
+                'lida': 'bg-blue-100 text-blue-800',
+                'respondida': 'bg-green-100 text-green-800',
+                'arquivada': 'bg-gray-100 text-gray-800'
+            }[data.status] || 'bg-gray-100';
+
+            contentDiv.innerHTML = `
+                <div class="grid grid-cols-2 gap-6 mb-6">
+                    <div><p class="text-xs font-bold text-gray-400 uppercase tracking-wide">Remetente</p><p class="font-bold text-gray-900 text-lg">${data.nome}</p></div>
+                    <div><p class="text-xs font-bold text-gray-400 uppercase tracking-wide">Status</p><span class="inline-block mt-1 px-3 py-1 rounded-full text-xs font-bold ${statusClass}">${data.status_display}</span></div>
+                    <div><p class="text-xs font-bold text-gray-400 uppercase tracking-wide">Email</p><p class="text-gray-700">${data.email}</p></div>
+                    <div><p class="text-xs font-bold text-gray-400 uppercase tracking-wide">Telefone</p><p class="text-gray-700">${data.telefone || '-'}</p></div>
+                </div>
+                <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+                    <p class="text-xs font-bold text-gray-400 uppercase mb-2">Mensagem</p>
+                    <p class="text-gray-800 whitespace-pre-wrap leading-relaxed">${data.mensagem}</p>
+                </div>
+                <p class="text-xs text-gray-400 mt-3 text-right">Recebido em: ${dataFormatada}</p>
+            `;
+            document.getElementById('btnResponder').href = `mailto:${data.email}?subject=Re: ${encodeURIComponent(data.assunto || 'Contato Tork Bell')}`;
+        } catch (err) {
+            console.error(err);
+            contentDiv.innerHTML = `<p class="text-red-500 text-center">Erro ao carregar mensagem.</p>`;
+        }
+    }
+
+    // 2. EDITAR
+    async function editarMensagemRapida(id) {
+        try {
+            const res = await fetch(`/api/mensagem/${id}/`);
+            const data = await res.json();
+            
+            document.getElementById('edit_id').value = data.id;
+            document.getElementById('edit_nome').value = data.nome;
+            document.getElementById('edit_email').value = data.email;
+            document.getElementById('edit_telefone').value = data.telefone || '';
+            document.getElementById('edit_assunto').value = data.assunto || '';
+            document.getElementById('edit_mensagem').value = data.mensagem;
+            document.getElementById('edit_status').value = data.status;
+            
+            document.getElementById('modalEdicao').classList.remove('hidden');
+        } catch (err) {
+            alert('Erro ao carregar dados para edição.');
+        }
+    }
+
+    async function salvarEdicao() {
+        const formData = new FormData(document.getElementById('formEdicao'));
+        try {
+            const res = await fetch(`/painel/editar/${document.getElementById('edit_id').value}/`, {
+                method: 'POST',
+                body: formData,
+                headers: {'X-CSRFToken': CSRF_TOKEN}
+            });
+            const data = await res.json();
+            if(data.success) location.reload();
+            else alert('Erro ao salvar.');
+        } catch(err) { console.error(err); }
+    }
+
+    // 3. EXCLUIR
+    function confirmarExclusao(id, nome) {
+        mensagemIdParaExcluir = id;
+        document.getElementById('confirmacaoTexto').innerHTML = `Tem certeza que deseja apagar a mensagem de <b>${nome}</b>?`;
+        document.getElementById('modalExclusao').classList.remove('hidden');
+    }
+
+    async function confirmarExclusaoFinal() {
+        if(!mensagemIdParaExcluir) return;
+        try {
+            const res = await fetch(`/painel/deletar/${mensagemIdParaExcluir}/`, {
+                method: 'POST',
+                headers: {'X-CSRFToken': CSRF_TOKEN}
+            });
+            const data = await res.json();
+            if(data.success) location.reload();
+        } catch(err) { alert('Erro ao excluir.'); }
+    }
+
+    // 4. AÇÕES EM LOTE
+    function aplicarAcaoLote() {
+        const acao = document.getElementById('acao-lote').value;
+        const ids = Array.from(document.querySelectorAll('.mensagem-checkbox:checked')).map(cb => cb.value);
+
+        if(!acao) return alert('Selecione uma ação!');
+        if(!ids.length) return alert('Selecione pelo menos uma mensagem!');
+
+        if(acao === 'exportar_selecionadas') {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/painel/acao-lote/';
+            form.target = '_blank'; 
+            
+            const csrf = document.createElement('input'); csrf.type = 'hidden'; csrf.name = 'csrfmiddlewaretoken'; csrf.value = CSRF_TOKEN; form.appendChild(csrf);
+            const acIn = document.createElement('input'); acIn.type = 'hidden'; acIn.name = 'acao'; acIn.value = acao; form.appendChild(acIn);
+            ids.forEach(id => { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'ids[]'; i.value = id; form.appendChild(i); });
+            
+            document.body.appendChild(form); form.submit(); document.body.removeChild(form);
+            return;
+        }
+
+        if(acao === 'excluir' && !confirm('Tem certeza que deseja excluir os itens selecionados?')) return;
+
+        const formData = new FormData();
+        formData.append('acao', acao);
+        ids.forEach(id => formData.append('ids[]', id));
+
+        fetch('/painel/acao-lote/', {
+            method: 'POST',
+            body: formData,
+            headers: {'X-CSRFToken': CSRF_TOKEN}
+        }).then(res => { if(res.ok) location.reload(); });
+    }
+</script>
+{% endblock %}

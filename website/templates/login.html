@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Acesso Restrito - Tork Bell{% endblock %}
+
+{% block padding_topo %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    
+    <div class="bg-white rounded-[2rem] shadow-2xl overflow-hidden flex max-w-5xl w-full md:min-h-[600px]">
+        
+        <div class="hidden md:block md:w-1/2 bg-cover bg-center relative" 
+             style="background-image: url('{% static 'img/login-bg.jpg' %}');">
+             <div class="absolute inset-0 bg-blue-900/40 mix-blend-multiply"></div>
+        </div>
+
+        <div class="w-full md:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+            
+            <div class="text-center mb-8">
+                <a href="{% url 'landpage' %}" class="inline-flex items-center gap-3 justify-center group">
+                    <div class="relative">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
+                        <div class="relative w-11 h-11 bg-gradient-to-br from-blue-600 to-purple-600 text-white rounded-xl flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:scale-105">
+                            <img src="{% static 'img/fav_icon.svg' %}" alt="Tork Bell" class="w-6 h-6 filter brightness-0 invert">
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-start">
+                        <span class="text-2xl font-bold text-gray-900 tracking-tight leading-tight">
+                            Tork<span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Bell</span>
+                        </span>
+                        <span class="text-xs text-gray-500 font-medium -mt-1">Soluções Digitais</span>
+                    </div>
+                </a>
+            </div>
+
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-2">Bem-vindo de volta!</h2>
+            <p class="text-gray-500 text-center mb-8 text-sm">Insira suas credenciais para acessar o painel.</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="p-3 mb-6 text-sm text-center rounded-lg {% if message.tags == 'error' %}bg-red-100 text-red-700{% else %}bg-blue-100 text-blue-700{% endif %}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="space-y-6">
+                {% csrf_token %}
+
+                <div class="relative z-0 w-full mb-6 group">
+                    {{ form.username }}
+                    <label for="email" class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+                        Email
+                    </label>
+                </div>
+
+                <div class="relative z-0 w-full mb-6 group">
+                    {{ form.password }}
+                    <label for="password" class="peer-focus:font-medium absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-blue-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+                        Senha
+                    </label>
+                    <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-2 text-gray-400 hover:text-gray-600 focus:outline-none cursor-pointer z-20">
+                        <i id="eye-icon-closed" class="fas fa-eye"></i>
+                        <i id="eye-icon-open" class="fas fa-eye-slash hidden"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center h-5">
+                        {{ form.remember_me }}
+                        <label for="remember_me" class="ml-2 text-sm font-medium text-gray-500 cursor-pointer select-none">Lembrar de mim</label>
+                    </div>
+                    <a href="#" class="text-sm font-medium text-blue-600 hover:underline">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="w-full text-white bg-gray-900 hover:bg-black focus:ring-4 focus:outline-none focus:ring-gray-300 font-bold rounded-xl text-sm px-5 py-4 text-center transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    Entrar no Sistema
+                </button>
+            </form>
+            
+            <p class="mt-8 text-xs text-center text-gray-400">
+                &copy; 2024 Tork Bell Systems. Acesso restrito.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function togglePasswordVisibility() {
+        const passwordInput = document.getElementById('password');
+        const iconClosed = document.getElementById('eye-icon-closed');
+        const iconOpen = document.getElementById('eye-icon-open');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            iconClosed.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+        } else {
+            passwordInput.type = 'password';
+            iconClosed.classList.remove('hidden');
+            iconOpen.classList.add('hidden');
+        }
+    }
+</script>
+{% endblock %}

@@ -1,419 +1,166 @@
-<img src="logo.png" alt="Mupi Systems Logo" width="200"/>
+<div align="center">
+  <img src="website/static/img/fav_icon.svg" alt="Tork Bell Logo" width="100"/>
+  <h1>Tork Bell</h1>
+  <p><strong>Soluções Digitais - Landing Page + Dashboard Administrativo</strong></p>
+  
+  <p>
+    <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="TailwindCSS" />
+    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+    <img src="https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chart.js&logoColor=white" alt="Chart.js" />
+  </p>
+</div>
 
-# 🚀 Teste Técnico - Estágio Desenvolvedor Full Stack
+<br />
 
----
-
-## 📖 Sobre o Teste
-
-Bem-vindo(a) ao teste técnico para a vaga de **Estágio em Desenvolvimento Full Stack** na Mupi Systems!
-
-### O que você vai construir?
-
-Você irá desenvolver uma **aplicação web simples** usando Django que consiste em:
-
-1. **Uma landpage pública** - Página inicial com informações sobre um produto/serviço de sua escolha e um formulário de contato
-2. **Um sistema de mensagens** - As mensagens enviadas pelo formulário serão salvas no banco de dados
-3. **Uma área administrativa** - Onde você (admin) poderá visualizar todas as mensagens recebidas através de login
-
-### Como funciona?
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│  VISITANTE                                                  │
-│  ↓                                                          │
-│  Acessa a landpage → Preenche formulário (nome, email,     │
-│  mensagem) → Clica em "Enviar" → Mensagem salva no banco   │
-└─────────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────────┐
-│  ADMINISTRADOR                                              │
-│  ↓                                                          │
-│  Acessa /painel → Faz login (superusuário) → Visualiza     │
-│  lista com todas as mensagens (nome, email, mensagem, data) │
-└─────────────────────────────────────────────────────────────┘
-```
-
-### O que esperamos?
-
-- ✅ Código funcional (mesmo que simples)
-- ✅ Organização básica do projeto Django
-- ✅ Formulário salvando dados corretamente
-- ✅ Interface responsiva e limpa
-- ✅ README com instruções para rodar o projeto
-
+Projeto desenvolvido como teste técnico para a **Mupi Systems**. Trata-se de uma aplicação web para a agência ficticia **Tork Bell**, composta por uma landpage moderna para captação de leads e um painel administrativo protegido para gestão de contatos e métricas.
 
 ---
 
-## 🎯 Objetivos
+## ✨ Visão Geral
 
-- Desenvolver uma **landpage** simples com formulário de contato funcional
-- Visualizar mensagens recebidas em uma área administrativa
-- Demonstrar conhecimentos básicos em **Django** e **frontend**
-- Mostrar capacidade de aprendizado e organização de código
-- Criar uma interface responsiva e funcional
+O projeto foca em uma experiência fluida tanto para o cliente quanto para o administrador, utilizando carregamento dinâmico de dados sem recarregar a página.
 
----
+- **Fluxo do Visitante:** Acessa a landpage → navega pelas seções (com smooth scroll) → envia contato pelo formulário.
+- **Fluxo do Admin:** Login seguro → visualiza dashboard com gráficos → gerencia mensagens (CRUD via Modal).
 
-## 📋 Instruções
+## ✅ Funcionalidades Implementadas
 
-### 🔀 Fork do Repositório
+### 🌐 Área Pública (Landpage)
+- **Interface Responsiva:** Layout adaptável (Mobile/Desktop) com **TailwindCSS**.
+- **Navegação:** Menu fixo inteligente e rolagem suave entre seções.
+- **Formulário:** Captura de Nome, Telefone, Email, Assunto e Mensagem.
+- **Feedback:** Mensagens visuais de sucesso após o envio.
 
-1. Faça um **fork** deste repositório para sua conta pessoal do GitHub
-2. Trabalhe em seu próprio fork
-
-### 💻 Implementação
-
-- Desenvolva o projeto conforme os requisitos abaixo
-- Use **Django** e **Django Templates** como base
-- Utilize **TailwindCSS** para estilização
-
-### 📤 Submissão
-
-1. Após finalizar, abra um **Pull Request** do seu fork para o repositório original
-2. Aguarde o agendamento da reunião para avaliação do teste
-
-### 📝 Documentação
-
-Inclua um arquivo `README.md` com:
-- ✅ Descrição do projeto
-- ✅ Passo a passo para rodar a aplicação
-- ✅ Tecnologias utilizadas
+### 🔐 Painel Administrativo
+- **Dashboard Visual:** Gráfico de linha interativo (**Chart.js**) exibindo o volume de mensagens dos últimos 7 dias.
+- **Gestão de Mensagens:**
+  - **Filtros:** Por Status (Nova/Respondida) e Período (Hoje).
+  - **Busca:** Pesquisa em tempo real por nome ou conteúdo.
+  - **CRUD via AJAX:** Visualizar, Editar e Excluir mensagens em **Modais** (sem refresh de página).
+  - **Ações em Lote:** Selecionar múltiplas mensagens para excluir ou marcar como lidas.
+- **Exportação:** Geração de relatórios em **CSV**.
+- **Segurança:** Autenticação Django (Login/Logout) protegendo todas as rotas internas.
 
 ---
 
-## 🛠️ Requisitos Técnicos Mínimos
+## 🧰 Stack Tecnológico Detalhado
 
-### 🐍 Backend (Django)
-
-| Requisito | Descrição |
-|-----------|-----------|
-| **Versão do Django** | 4.0 ou superior |
-| **Templates Obrigatórios** | • `landpage.html` - Página inicial com informações do produto e formulário de contato<br>• `login.html` - Tela de login customizada<br>• `painel.html` - Painel administrativo para listar mensagens |
-| **Model** | Mensagem com campos: `nome`, `email`, `mensagem`, `data_envio` |
-| **Autenticação** | Usar o sistema de autenticação do Django (criar superusuário) |
-| **Funcionalidades** | • Salvar mensagens do formulário no banco<br>• Login com superusuário criado<br>• Visualizar mensagens em painel customizado protegido por login |
-| **Views e URLs** | • View para landpage com informações do produto e formulário de contato<br>• View de login customizada<br>• View protegida (`@login_required`) para o painel de mensagens |
-
-### 🎨 Frontend
-
-#### Tecnologias
-
-- **TailwindCSS** ou **CSS puro** - Para estilização
-- **Django Templates** - Para renderização de páginas
-
-#### Requisitos de Interface
-
-- Design **responsivo** básico (mobile e desktop)
-- Formulário **funcional** na landpage
-- Lista de mensagens organizada na área admin
-
-### 🧹 Qualidade de Código
-
-- Código **organizado** e legível
-- Estrutura de projeto Django **básica** funcionando
-- README com instruções claras
+| Camada          | Tecnologia                    | Versão | Uso                                  |
+|-----------------|-------------------------------|--------|--------------------------------------|
+| Backend         | Django                        | 5.0+   | Framework principal                  |
+| Frontend        | HTML5, CSS3, JavaScript       | ES6    | Interface do usuário                 |
+| Estilização     | TailwindCSS                   | 3.4+   | Framework CSS (via CDN)              |
+| Componentes     | Flowbite                      | 2.2+   | Componentes de UI (Modais/Tabelas)   |
+| Gráficos        | Chart.js                      | 4.4+   | Visualização de dados                |
+| Ícones          | Font Awesome                  | 6.5+   | Biblioteca de ícones                 |
+| Fontes          | Google Fonts (Inter)          | —      | Tipografia moderna                   |
+| Banco de Dados  | SQLite                        | 3.x    | Desenvolvimento local                |
 
 ---
 
-## 🎨 Critérios de Avaliação
+## 🚀 Como rodar o projeto
 
-### Funcionalidade
-- Formulário salvando mensagens no banco de dados
-- Listagem de mensagens funcionando
-- Sistema de login protegendo a área administrativa
+### Pré-requisitos
+- Python 3.10+ instalado.
 
-### Qualidade de Código
-- Código organizado e legível
-- Estrutura Django adequada
-- Boas práticas básicas do Python/Django
-
-### Interface
-- Layout limpo e organizado
-- Responsividade básica
-- Formulário com boa usabilidade
-
-### Documentação
-- README com instruções claras
-- Código com comentários quando necessário
-
----
-
-## ✨ Diferenciais (Bônus)
-
-Estes elementos são **totalmente opcionais** e darão pontos extras:
-
-### Design e UX
-- 🎨 **Visual atraente** - Uso de cores e tipografia harmoniosas, numa landpage bonita e bem feita - esse é o maior diferencial
-
-
-### Funcionalidades Extras
-- 🔔 **Validação de formulários** - Validações no frontend e backend
-- 🔄 **Feedback visual** - Mensagens de sucesso/erro nas ações
-- 🎯 **Usar HTMX ou Alpine.js** - Adicionar interatividade moderna
-- 📊 **Filtros ou busca** - Filtrar mensagens por data ou texto no painel
-- ✏️ **Editar/Excluir mensagens** - Adicionar ações de CRUD no painel
-- 📧 **Campos adicionais no model** - Como telefone, assunto, status, etc.
-- � **Paginação** - Adicionar paginação na listagem de mensagens
-- 🎨 **Estilização avançada** - Design mais elaborado no painel administrativo
-
----
-
-## 💡 Diretrizes Criativas
-
-### 🌐 Landpage
-
-> **Liberdade criativa!** Escolha qualquer tema de produto/serviço (pode ser real ou fictício)
-
-**Sugestões de temas:**
-- 📱 Aplicativo mobile 
-- 🏋️ Academia
-- 🍕 Restaurante
-- 💼 Agência de marketing
--  Plataforma de cursos
-- � Software house
-- Ou qualquer outro tema de sua preferência!
-
-#### Elementos Essenciais da Landpage
-
-| Seção | Descrição |
-|-------|-----------|
-| **Header** | Logo/título e menu simples |
-| **Hero Section** | Banner principal com título e chamada |
-| **Sobre/Features** | Breve descrição do produto/serviço |
-| **Formulário de Contato** | Form funcional com campos: nome, email, mensagem |
-| **Footer** | Informações básicas de rodapé |
-
----
-
-## 🎨 Exemplos Visuais de Inspiração
-
-Na pasta [`examples/`](./examples) você encontrará **exemplos visuais** de design que podem servir como **inspiração** para suas interfaces:
-
-### 📸 O que tem na pasta:
-
-- **`landpage_1.jpg`, `landpage_2.jpg`, `landpage_3.jpg`** - Exemplos de design de landpages
-- **`login_1.jpg`, `login_2.jpg`, `login_3.jpg`** - Exemplos de telas de login
-
-💡 **Como usar:**
-- Use como **referência visual** para criar seu próprio design
-- Você **NÃO precisa copiar** esses designs exatamente
-- Sinta-se livre para criar algo completamente diferente
-- O importante é ter uma interface **limpa, organizada e funcional**
-
-🎯 **Dica:** Analise os exemplos para entender elementos como layout, cores, espaçamento e hierarquia visual!
-
----
-
-### 🔐 Área Administrativa
-
-Você deve criar um **painel administrativo customizado** para visualizar as mensagens recebidas, utilizando o sistema de autenticação do Django para controlar o acesso.
-
-#### Como Implementar
-
-##### 1️⃣ Crie o Superusuário do Django
-
-Após configurar o banco de dados, crie um usuário administrador:
+### 1. Clone o repositório
 
 ```bash
-python manage.py createsuperuser
-```
+git clone https://github.com/Carlos-bub/projeto_estagio_2026_1.git
+``` 
 
-Você será solicitado a fornecer:
-- **Username** (nome de usuário)
-- **Email** (opcional)
-- **Password** (senha - será usada para fazer login)
-
-💡 **Esse usuário será usado para acessar o painel administrativo!**
-
-##### 2️⃣ Configure a View de Login
-
-Use a `LoginView` do Django para criar uma tela de login customizada:
-
-```python
-# urls.py
-from django.contrib.auth.views import LoginView, LogoutView
-from django.urls import path
-from . import views
-
-urlpatterns = [
-    path('', views.landpage, name='landpage'),
-    path('login/', LoginView.as_view(template_name='login.html'), name='login'),
-    path('logout/', LogoutView.as_view(next_page='landpage'), name='logout'),
-    path('painel/', views.painel_mensagens, name='painel'),
-]
-```
-
-##### 3️⃣ Crie o Template de Login
-
-Crie `login.html` com um formulário de login. O Django fornecerá o formulário através da variável `form`.
-
-💡 **Dica:** Pesquise sobre `{{ form.as_p }}` ou como renderizar formulários do Django!
-
-##### 4️⃣ Crie a View Protegida do Painel
-
-Crie uma view que exibe as mensagens e proteja-a com `@login_required`:
-
-```python
-# views.py
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
-from .models import Mensagem
-
-@login_required(login_url='login')  # Redireciona para a rota 'login' se não autenticado
-def painel_mensagens(request):
-    mensagens = Mensagem.objects.all().order_by('-data_envio')
-    return render(request, 'painel.html', {'mensagens': mensagens})
-```
-
-##### 5️⃣ Crie o Template do Painel
-
-Crie `painel.html` com uma listagem das mensagens recebidas. Você pode exibir em tabela, cards, ou qualquer formato que preferir!
-
-💡 **Dica:** Use `{{ user.username }}` para mostrar quem está logado e crie um link de logout!
-
-#### Como Funciona o Fluxo de Autenticação
-
-1. **Visitante** acessa `/painel`
-2. Como não está autenticado, o Django **redireciona automaticamente** para `/login`
-3. **Admin** faz login com o superusuário criado no `login.html`
-4. Após login bem-sucedido, é **redirecionado de volta** para `/painel`
-5. Agora consegue ver todas as mensagens!
-
-#### Requisitos Mínimos
-
-- ✅ **Criar superusuário** - Via comando `createsuperuser`
-- ✅ **View protegida** - Usar `@login_required` no painel
-- ✅ **Templates customizados** - `login.html` e `painel.html`
-- ✅ **Login funcional** - Usar `LoginView` do Django
-- ✅ **Listar mensagens** - Exibir nome, email, mensagem e data no painel
-- ✅ **Logout** - Link ou botão para fazer logout
-
-💡 **Vantagem:** Você cria templates do seu jeito, mas usa o sistema de autenticação já pronto do Django!
-
----
-
-## 📁 Estrutura Sugerida
-
-```text
-seu-projeto/
-├── README.md
-├── requirements.txt
-├── manage.py
-├── core/
-│   ├── settings.py
-│   └── urls.py
-├── contato/  (ou outro nome)
-│   ├── models.py
-│   ├── views.py
-│   ├── urls.py
-│   └── templates/
-│       ├── landpage.html
-│       ├── login.html
-│       └── painel.html
-└── static/
-    ├── css/
-    └── images/
-```
-
-**Nota:** Esta é apenas uma sugestão. Você pode organizar de forma diferente.
-
----
-## 🚀 Como Rodar a Aplicação
-
-> **💡 Importante:** Inclua estas instruções no README do seu projeto
-
-### Passo a Passo
-
-#### 1️⃣ Clone o repositório
 ```bash
-git clone https://github.com/seu-usuario/seu-projeto.git
-cd seu-projeto
+cd projeto_estagio_2026_1
 ```
-
-#### 2️⃣ Crie e ative um ambiente virtual
+### 2. Configure o Ambiente Virtual
+Para Windows
 ```bash
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# ou
-venv\Scripts\activate  # Windows
 ```
-
-#### 3️⃣ Instale as dependências
+```bash
+venv\Scripts\activate
+```
+Para Linux/Mac
+```bash
+python3 -m venv venv
+```
+```bash
+source venv/bin/activate
+```
+### 3. Instale as dependências
 ```bash
 pip install -r requirements.txt
 ```
 
-#### 4️⃣ Configure o banco de dados
+### 4. Prepare o Banco de Dados
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-#### 5️⃣ Crie um superusuário (para acessar a área admin)
+### 5. Crie o Administrador
 ```bash
 python manage.py createsuperuser
 ```
+(Siga as instruções para definir email e senha)
 
-#### 6️⃣ Execute o servidor
+### 6. Execute o Servidor
 ```bash
 python manage.py runserver
 ```
-
-#### 7️⃣ Acesse a aplicação
-
-- **Landpage:** `http://localhost:8000`
-- **Login:** `http://localhost:8000/login`
-- **Painel Administrativo:** `http://localhost:8000/painel` (requer login)
-
----
-## 📝 Notas Importantes
-
-| Aspecto | Observação |
-|-----------|--------------|
-| **Tempo Estimado** | 6-10 horas para conclusão básica |
-| **Foco Principal** | Funcionalidade antes de design elaborado |
-| **Ajuda Externa** | Pode consultar documentação oficial do Django |
-| **Simplicidade** | Prefira fazer simples e funcional do que complexo e quebrado |
+### 📍 Rotas Principais
+| Página            | URL               | Descrição                                 |
+|------------------|-------------------|--------------------------------------------|
+| Landpage         | `/`               | Página pública da aplicação                |
+| Login            | `/login/`         | Acesso administrativo                     |
+| Painel           | `/painel/`        | Lista de mensagens e gestão               |
+| Dashboard        | `/dashboard/`     | Métricas e gráficos                       |
+| Configurações    | `/configuracoes/` | Alteração de senha do administrador       |
 
 ---
+(Para fazer login use o usuario criado no passo 5)
+### 🔌 Endpoints da API (AJAX)
 
-## 💭 Não Conseguiu Completar Tudo?
+Estes endpoints retornam JSON e são utilizados pelo JavaScript para manipular dados sem recarregar a página.
 
-> **Sem problemas!** Entregue o desafio mesmo que incompleto e explique no Pull Request:
-> - ✅ O que você conseguiu fazer
-> - ✅ Onde teve dificuldades  
-> - ✅ O que faria diferente com mais tempo
+| Rota | Método | Descrição | Parâmetros Necessários |
+| :--- | :---: | :--- | :--- |
+| `/api/mensagem/<id>/` | `GET` | Retorna dados de uma mensagem (JSON) | `id` (URL) |
+| `/painel/editar/<id>/` | `POST` | Atualiza uma mensagem existente | `FormData` (via Body) |
+| `/painel/deletar/<id>/` | `POST` | Exclui uma mensagem permanentemente | `csrfmiddlewaretoken` |
+| `/painel/acao-lote/` | `POST` | Executa ações em massa (ex: marcar lidas) | `acao`, `ids[]` |
+### 🧠 Decisões Técnicas
 
-**Avaliaremos seu raciocínio e esforço!** 😊
+1.  **TailwindCSS via CDN:**
+    Optei por utilizar o Tailwind via CDN para agilizar o desenvolvimento e focar na lógica do Django e nas regras de negócio, eliminando a complexidade de configurar pipelines de build (Node.js) para este escopo de teste.
 
----
+2.  **JavaScript nos Templates:**
+    Mantive os scripts dentro dos arquivos HTML (`painel.html`, `dashboard.html`) intencionalmente. Isso facilitou a injeção direta de variáveis do contexto do Django (como o `csrf_token` para segurança e os dados JSON para os gráficos) sem a necessidade de criar endpoints de API adicionais apenas para configuração.
 
-## 🤖 Sobre o Uso de IA
+3.  **Fetch API vs Recarregamento:**
+    Para as ações de visualizar, editar e excluir, utilizei requisições assíncronas (Fetch API). Isso proporciona uma experiência de usuário (UX) muito superior, similar a uma SPA, evitando que o administrador perca o contexto ou a posição da rolagem a cada ação realizada.
+    
 
-O uso de **ferramentas de IA** (ChatGPT, GitHub Copilot, Claude, etc.) é **permitido** como auxílio no aprendizado.
+    ---
 
-### ⚠️ Importante
+## 📁 Estrutura do Projeto
 
-**Você DEVE ser capaz de:**
-
-- 📖 **Explicar** cada parte do código que você entrega
-- 🧠 **Entender** o funcionamento das funcionalidades
-- 🔧 **Debugar** problemas que surgirem
-- 💬 **Responder perguntas** sobre suas escolhas técnicas
-
-### 💡 Recomendação
-
-Use IA como **ferramenta de aprendizado**, não como substituto. Durante a avaliação, faremos perguntas sobre o código para entender seu nível de compreensão.
-
-**O objetivo é avaliar suas habilidades de aprendizado e raciocínio!** 🚀
-
----
-
-<div align="center">
-
-### Boa sorte com o teste técnico! 🌟
-
-**Mostre suas habilidades e criatividade!**
-
-</div>
+```text
+tork-bell/
+├── setup/                    # Configurações Django
+├── website/                  # Aplicação principal
+│   ├── migrations/          # Migrações do banco
+│   ├── static/             # Arquivos estáticos
+│   ├── templates/          # Templates HTML
+│   ├── models.py           # Modelos de dados
+│   ├── views.py            # Lógica de negócio
+│   ├── forms.py            # Formulários
+│   └── urls.py             # Rotas da app
+├── db.sqlite3              # Banco de dados
+├── manage.py               # CLI Django
+└── requirements.txt        # Dependências
+```
+Desenvolvido por Carlos Henrique Lima do Nascimento
+- [GitHub](https://github.com/Carlos-bub)
+- [LinkedIn](https://www.linkedin.com/in/carlos-henrique-nascimento-dev/)
