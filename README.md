@@ -162,5 +162,5 @@ tork-bell/
 └── requirements.txt        # Dependências
 ```
 Desenvolvido por Carlos Henrique Lima do Nascimento
-- [GitHub](https://github.com/Carlosbub)
+- [GitHub](https://github.com/Carlos-bub)
 - [LinkedIn](https://www.linkedin.com/in/carlos-henrique-nascimento-dev/)
