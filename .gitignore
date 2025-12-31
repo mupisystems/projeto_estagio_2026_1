@@ -1,0 +1,21 @@
+# Django - Ignorar banco de dados local e arquivos compilados
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+media/
+
+# Ambientes Virtuais (MUITO IMPORTANTE)
+venv/
+env/
+.env
+.venv/
+
+# Sistema Operacional (Lixo do Windows/Mac)
+.DS_Store
+Thumbs.db
+
+# VS Code (Configurações do seu editor)
+.vscode/
