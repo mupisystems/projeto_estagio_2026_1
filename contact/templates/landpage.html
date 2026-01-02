@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}FilaSmart - Otimização de Filas Hospitalares{% endblock %}
+
+{% block content %}
+<!-- FIRST SECTION -->
+<section>
+    <div class="mx-auto max-w-[1200px] px-4 py-8 sm:px-8">
+        <div class="grid gap-2 lg:grid-cols-2 xl:gap-12 lg:gap-12 items-center sm:gap-2 md:gap-4">
+            <div>
+                <div class="inline-flex flex-row items-center rounded-full border border-blue-900 bg-blue-900/30 px-3 py-1 text-blue-300 text-xs">
+                    <span class="mr-1 flex h-1.5 w-1.5 rounded-full bg-[#137fec]"></span>
+                    <p>Gestão inteligente de saúde</p>
+                </div>
+                <div class="py-6 flex flex-col gap-5">
+                    <h1 class="text-4xl leading-tight font-black tracking-tighter sm:text-5xl lg:text-6xl">Reduza o Tempo de Espera e Humanize o Atendimento</h1>
+                    <p class="text-lg font-normal leading-relaxed max-w-xl text-slate-300">Soluções inteligentes para organização do fluxo e gestão de filas que aumentam a satisfação do paciente e a produtividade da equipe médica.</p>
+                    <div class="flex flex-col gap-4 sm:flex-row pt-2">
+                        <a href="#contact" class="bg-[#137fec] flex items-center justify-center rounded-lg px-6 text-base font-bold h-12 hover:bg-blue-600 transition-transform active:scale-95 shadow-lg shadow-blue-500/20">Falar com um especialista</a>
+                        <a href="#our_process" class="bg-transparent flex items-center justify-center rounded-lg px-6 border border-slate-700 h-12 text-base font-bold hover:bg-slate-800 transition-colors">Ver como funciona</a>
+                    </div>
+                </div>
+                <div class="flex flex-row items-center text-sm text-slate-400 pt-3 pb-5 gap-3">
+                    <div class="flex -space-x-2">
+                        <img src="{% static 'landpage/images/logo-hospital-1.jpg' %}" alt="Logotipo do hospital 1" class="h-8 w-8 rounded-full border-2 border-[#101922]">
+                        <img src="{% static 'landpage/images/logo-hospital-2.jpg' %}" alt="Logotipo do hospital 2" class="h-8 w-8 rounded-full border-2 border-[#101922]">
+                        <img src="{% static 'landpage/images/logo-hospital-3.jpg' %}" alt="Logotipo do hospital 3" class="h-8 w-8 rounded-full border-2 border-[#101922]">
+                    </div>
+                    <p>Usado por +100 hospitais</p>
+                </div>
+            </div>
+            <div>
+                <div class="relative w-full aspect-video lg:aspect-square lg:h-auto overflow-hidden rounded-2xl shadow-2xl bg-slate-200 dark:bg-slate-800 transition-colors">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent z-10"></div>
+                    <div class="bg-hospital h-full w-full bg-cover bg-center" style="background-image: url('{% static 'landpage/images/hospital-front-desk.png' %}');"></div>
+                    <div class="absolute bottom-6 left-6 z-20 flex items-center gap-3 rounded-xl bg-white/95 p-4 backdrop-blur shadow-lg dark:bg-slate-800/95 max-w-[260px] border border-transparent dark:border-slate-700/50">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-900/30 text-green-400">
+                            <span class="material-symbols-outlined">trending_down</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Tempo médio de espera</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-white">- 45 minutos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEMS WE SOLVE SECTION -->
+<section id="solutions" class="bg-slate-900 w-full scroll-mt-16">
+    <div class="mx-auto max-w-[1200px] px-4 py-4 sm:px-8 sm:py-10 lg:py-14 transition-colors duration-300 pb-8">
+        <div class="flex flex-col gap-5 max-w-2xl m-auto">
+            <h2 class="text-white text-3xl font-bold leading-tight text-center md:text-4xl">Problemas que resolvemos</h2>
+            <p class="text-slate-300 text-lg text-center">Identificamos e eliminamos os gargalos que prejudicam a experiência do paciente e a eficiência da sua clínica.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="group flex flex-col items-start justify-center gap-4 p-6 rounded-xl bg-slate-800/50 border border-slate-800 hover:-translate-y-1 transition-all">
+                <div class="h-12 w-12 flex items-center justify-center rounded-lg bg-red-900/20 text-red-400 group-hover:bg-[#137fec] group-hover:text-white">
+                    <span class="material-symbols-outlined">hourglass_top</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-lg font-bold">Filas Longas</h3>
+                    <p class="text-sm text-slate-400">Pacientes insatisfeitos com o tempo de espera excessivo e sem perspectiva de atendimento.</p>
+                </div>
+            </div>
+
+            <div class="group flex flex-col items-start justify-center gap-4 p-6 rounded-xl bg-slate-800/50 border border-slate-800 hover:-translate-y-1 transition-all">
+                <div class="h-12 w-12 flex items-center justify-center rounded-lg bg-orange-900/20 text-orange-400 group-hover:bg-[#137fec] group-hover:text-white ">
+                    <span class="material-symbols-outlined">feedback</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-lg font-bold">Reclamações</h3>
+                    <p class="text-sm text-slate-400">Baixo NPS e avaliações negativas recorrentes devido à desorganização.</p>
+                </div>
+            </div>
+
+            <div class="group flex flex-col items-start justify-center gap-4 p-6 rounded-xl bg-slate-800/50 border border-slate-800 hover:-translate-y-1 transition-all">
+                <div class="h-12 w-12 flex items-center justify-center rounded-lg bg-purple-900/20 text-purple-400 group-hover:bg-[#137fec] group-hover:text-white">
+                    <span class="material-symbols-outlined">groups</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-lg font-bold">Equipe Sobrecarregada</h3>
+                    <p class="text-sm text-slate-400">Estresse operacional na recepção e dificuldade de gestão dos colaboradores.</p>
+                </div>
+            </div>
+
+            <div class="group flex flex-col items-start justify-center gap-4 p-6 rounded-xl bg-slate-800/50 border border-slate-800 hover:-translate-y-1 transition-all">
+                <div class="h-12 w-12 flex items-center justify-center rounded-lg bg-blue-900/20 text-blue-400 group-hover:bg-[#137fec] group-hover:text-white">
+                    <span class="material-symbols-outlined">shuffle</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-lg font-bold">Imprevisibilidade</h3>
+                    <p class="text-sm text-slate-400">Falta de dados para saber quantos pacientes esperar e como alocar recursos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--  OUR PROCESS SECTION  -->
+<section id="our_process" class="scroll-mt-16">
+    <div class="mx-auto max-w-[1200px] px-4 py-4 pb-10 sm:px-8 lg:pb-12">
+        <div class="flex flex-col gap-4 pb-8 pt-4">
+            <h2 class="text-white text-3xl font-bold leading-tight tracking-tight text-center md:text-4xl">Como funciona nosso serviço</h2>
+            <p class="text-slate-400 text-lg text-center max-w-2xl mx-auto">Um processo estruturado em 4 etapas para garantir resultados rápidos e sustentáveis.</p>
+        </div>
+
+        <div class="flex flex-col gap-6">
+            <div class="flex gap-6">
+                <div class="flex flex-col items-center">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#137fec]/20 text-[#137fec]">
+                        <span class="material-symbols-outlined text-[24px]">person_search</span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-slate-700 mt-2"></div>
+                </div>
+
+                <div class="flex flex-col gap-2 pb-6">
+                    <h3 class="text-lg font-bold leading-tight">Diagnóstico Inicial</h3>
+                    <p class="text-slate-400 text-base leading-relaxed">Identificação de gargalos na recepção, triagem e atendimento médico através de análise in-loco.</p>
+                </div>
+            </div>
+
+            <div class="flex gap-6">
+                <div class="flex flex-col items-center">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#137fec]/20 text-[#137fec]">
+                        <span class="material-symbols-outlined text-[24px]">alt_route</span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-slate-700 mt-2"></div>
+                </div>
+
+                <div class="flex flex-col gap-2 pb-6">
+                    <h3 class="text-lg font-bold leading-tight">Mapeamento de Fluxo</h3>
+                    <p class="text-slate-400 text-base leading-relaxed">Análise detalhada de dados de pacientes e tempos de espera para desenhar a jornada ideal.</p>
+                </div>
+            </div>
+
+            <div class="flex gap-6">
+                <div class="flex flex-col items-center">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#137fec]/20 text-[#137fec]">
+                        <span class="material-symbols-outlined text-[24px]">schema</span>
+                    </div>
+                    <div class="w-0.5 flex-1 bg-slate-700 mt-2"></div>
+                </div>
+
+                <div class="flex flex-col gap-2 pb-6">
+                    <h3 class="text-lg font-bold leading-tight">Reorganização Estratégica</h3>
+                    <p class="text-slate-400 text-base leading-relaxed">Implementação de melhorias físicas e digitais para otimizar a circulação e a gestão de filas.</p>
+                </div>
+            </div>
+
+            <div class="flex gap-6">
+                <div class="flex flex-col items-center">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#137fec]/20 text-[#137fec]">
+                        <span class="material-symbols-outlined text-[24px]">school</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <h3 class="text-lg font-bold leading-tight">Orientação e Treinamento</h3>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        Capacitação completa da equipe para manter os novos processos e a cultura de eficiência.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--  OUR CLIENTS  -->
+<section id="our_clients" class="bg-slate-800/30 w-full scroll-mt-16">
+    <div class="mx-auto max-w-[1200px] px-4 py-4 sm:px-8 pb-8">
+        <h2 class="text-white text-3xl font-bold text-center py-6 md:text-4xl">Nossos Clientes</h2>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">       
+            <div class="flex flex-col gap-4 p-6 bg-slate-900 rounded-xl shadow-sm border border-slate-800 w-full mx-auto">
+                <div class="flex flex-row items-center gap-2">
+                    <img src="{% static 'landpage/images/doctor-1.png' %}" alt="Médico" class="h-12 w-12 rounded-full">
+                    <div class="flex flex-col">
+                        <span class="text-base font-bold text-white">Dr. Ricardo Mendes</span>
+                        <span class="text-slate-400 text-xs">Diretor Clínico</span>
+                    </div>
+                </div>
+                <div class="flex text-[#137fec] text-sm">
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">"A consultoria transformou nossa recepção. O tempo de espera caiu 40% no primeiro mês e as reclamações praticamente zeraram."</p>
+            </div>
+
+            <div class="flex flex-col gap-4 p-6 bg-slate-900 rounded-xl shadow-sm border border-slate-800 w-full mx-auto">
+                <div class="flex flex-row items-center gap-2">
+                    <img src="{% static 'landpage/images/doctor-2.png' %}" alt="Médica" class="h-12 w-12 rounded-full">
+                    <div class="flex flex-col">
+                        <span class="text-base font-bold text-white">Ana Souza</span>
+                        <span class="text-slate-400 text-xs">Gerente de Ops - Clínica Vida</span>
+                    </div>
+                </div>
+                <div class="flex text-[#137fec] text-sm">
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">"Finalmente conseguimos organizar o fluxo de triagem. A equipe trabalha muito mais tranquila e focada no paciente."</p>
+            </div>
+
+            <div class="flex flex-col gap-4 p-6 bg-slate-900 rounded-xl shadow-sm border border-slate-800 w-full mx-auto">
+                <div class="flex flex-row items-center gap-2">
+                    <img src="{% static 'landpage/images/doctor-3.png' %}" alt="Médico" class="h-12 w-12 rounded-full">
+                    <div class="flex flex-col">
+                        <span class="text-base font-bold text-white">Carlos Ferreira</span>
+                        <span class="text-slate-400 text-xs">Admin. Hospitalar</span>
+                    </div>
+                </div>
+                <div class="flex text-[#137fec] text-sm">
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                    <span class="material-symbols-outlined fill-current">star</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">"Profissionalismo e resultados rápidos. O ROI foi percebido em menos de 3 meses de implementação. Recomendo."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="bg-[rgb(16_25_34)] scroll-mt-16" id="contact">
+    <div class="mx-auto max-w-[1200px] px-4 py-4 sm:px-8 flex flex-col gap-6 pt-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 mx-auto items-center gap-8 lg:gap-12">
+            <div class="flex flex-col gap-6">
+                <div class="w-12 h-1 bg-[#137fec]"></div>
+                <h2 class="text-white text-3xl font-bold leading-tight md:text-4xl">Vamos conversar sobre a eficiência da sua instituição?</h2>
+                <p class="text-lg font-normal leading-relaxed text-slate-300">Preencha o formulário para agendar uma conversa inicial sem compromisso. Vamos entender seu cenário e mostrar como podemos ajudar.</p>
+                <ul class="flex flex-col gap-4 text-slate-300 font-medium">
+                    <li class="flex flex-row gap-3 items-center">
+                        <span class="material-symbols-outlined text-primary text-[#137fec]">check_circle</span>
+                        <span>Diagnóstico gratuito na primeira reunião</span>
+                    </li>
+                    <li class="flex flex-row gap-3 items-center">
+                        <span class="material-symbols-outlined text-primary text-[#137fec]">check_circle</span>
+                        <span>Plano personalizado para sua demanda</span>
+                    </li>
+                    <li class="flex flex-row gap-3 items-center">
+                        <span class="material-symbols-outlined text-primary text-[#137fec]">check_circle</span>
+                        <span>Atendimento em todo o Brasil</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="flex flex-col gap-3 border bg-slate-900 border-slate-800 rounded-2xl p-6">
+                <h3 class="text-xl font-bold pb-3">Solicitar contato</h3>
+                <form method="post" autocomplete="off"> {% csrf_token %}
+                    <div class="flex flex-col gap-6 text-slate-300">
+                        <div class="flex flex-col gap-3">
+                            <div class="flex flex-col gap-1.5">
+                                <label for="name" class="text-sm font-semibold">Nome completo</label>
+                                <input type="text" name="name" id="name" required placeholder="Ex.: Estevão Ribeiro" class="w-full rounded-lg py-2 px-3 border border-slate-700 bg-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#137fec]  transition-colors">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex flex-col gap-1.5">
+                                    <label for="institution" class="text-sm font-semibold">Instituição</label>
+                                    <input type="text" name="institution" id="institution" required placeholder="Ex.: Santa Casa" class="w-full rounded-lg py-2 px-3 border border-slate-700 bg-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#137fec]  transition-colors">
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <label for="job_title" class="text-sm font-semibold">Cargo</label>
+                                    <input type="text" name="job_title" id="job_title" required placeholder="Ex.: Gerente Administrativo" class="w-full rounded-lg py-2 px-3 border border-slate-700 bg-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#137fec]  transition-colors">
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label for="email" class="text-sm font-semibold">Email</label>
+                                <input type="email" name="email" id="email" required placeholder="nome@email.com" class="w-full rounded-lg py-2 px-3 border border-slate-700 bg-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#137fec]  transition-colors">
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label for="message" class="text-sm font-semibold">Mensagem</label>
+                                <textarea name="message" id="message" rows="3" maxlength="1000" required placeholder="Conte brevemente sobre o desafio atual..." class="w-full rounded-lg py-2 px-3 resize-none border border-slate-700 bg-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#137fec]  transition-colors"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="flex flex-row gap-2 justify-center items-center py-3 px-6 text-white font-bold bg-[#137fec] rounded-lg hover:bg-blue-600 transition-transform active:scale-95 shadow-lg shadow-blue-500/20">
+                            <span>Solicitar contato</span>
+                            <span class="material-symbols-outlined text-[20px]">send</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
