@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Mupi Digital{% endblock %}
+{% block content %}
+{% if messages %}
+<div id="toast-container" class="fixed top-4 right-4 z-50 space-y-3 w-[92vw] max-w-sm">
+    {% for message in messages %}
+    <div class="toast flex items-start gap-3 rounded-xl border shadow-sm px-4 py-3 text-sm
+            {% if message.tags == 'success' %} border-green-200 bg-green-50 {% endif %}
+            {% if message.tags == 'error' %} border-red-200 bg-red-50 {% endif %}
+            {% if message.tags != 'success' and message.tags != 'error' %} border-gray-200 bg-white {% endif %}
+            " data-timeout="4500">
+
+        <span class="text-lg">
+            {% if message.tags == 'success' %}✅{% elif message.tags == 'error' %}⚠️{% else %}ℹ️{% endif %}
+        </span>
+
+        <div class="flex-1">
+            <p class="font-semibold">
+                {% if message.tags == 'success' %}Sucesso{% elif message.tags == 'error' %}Atenção{% else %}Info{% endif %}
+            </p>
+            <p class="text-gray-700">{{ message }}</p>
+        </div>
+
+        <button type="button" class="toast-close text-gray-400 hover:text-gray-700" aria-label="Fechar">
+            ✕
+        </button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<header class="max-w-5xl mx-auto px-4 py-6 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 font-bold text-xl">
+        <img src="{% static 'images/logo.png' %}" class="h-7" alt="Mupi" />
+        <span>Mupi Digital</span>
+    </a>
+
+    <nav class="hidden md:flex text-sm items-center space-x-4">
+        <a class="hover:underline" href="#servicos">Serviços</a>
+        <a class="hover:underline" href="#cases">Cases</a>
+        <a class="hover:underline" href="#contato">Contato</a>
+    </nav>
+
+    <button id="menuBtn"
+        class="md:hidden inline-flex items-center justify-center rounded-lg border border-gray-200 p-2 hover:bg-gray-50"
+        aria-label="Abrir menu" aria-expanded="false">
+        ☰
+    </button>
+</header>
+<div id="mobileMenu" class="md:hidden hidden max-w-5xl mx-auto px-4">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col gap-3">
+        <a class="hover:underline" href="#servicos">Serviços</a>
+        <a class="hover:underline" href="#cases">Cases</a>
+        <a class="hover:underline" href="#contato">Contato</a>
+    </div>
+</div>
+
+<main class="max-w-5xl mx-auto px-4">
+    <section class="bg-white rounded-2xl shadow-sm p-6 md:p-10">
+        <div class="md:flex md:items-center md:justify-between md:gap-10">
+            <div class="max-w-2xl">
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight">
+                    Estratégia e performance para crescer no digital
+                </h1>
+                <p class="mt-4 text-gray-600 text-base md:text-lg">
+                    Ajudamos empresas a atrair clientes, gerar oportunidades e estruturar sua presença
+                    digital com foco em execução e resultado.
+                </p>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                    <a href="#contato"
+                        class="inline-flex items-center justify-center rounded-lg bg-gray-900 text-white px-5 py-2.5 font-medium hover:bg-gray-800">
+                        Solicitar proposta
+                    </a>
+                    <a href="#servicos"
+                        class="inline-flex items-center justify-center rounded-lg border border-gray-200 px-5 py-2.5 font-medium hover:bg-gray-50">
+                        Ver serviços
+                    </a>
+                </div>
+
+                <p class="mt-6 text-sm text-gray-500">
+                    Processo simples: você envia o objetivo → analisamos → retornamos com próximos passos.
+                </p>
+            </div>
+
+            <div class="hidden md:block w-full max-w-sm">
+                <div class="rounded-2xl bg-gray-50 border border-gray-100 p-6">
+                    <p class="text-sm text-gray-600">Foco em:</p>
+                    <div class="mt-3 space-y-2">
+                        <div class="rounded-lg bg-white border border-gray-100 px-3 py-2 text-sm">Aquisição de leads
+                        </div>
+                        <div class="rounded-lg bg-white border border-gray-100 px-3 py-2 text-sm">Conversão</div>
+                        <div class="rounded-lg bg-white border border-gray-100 px-3 py-2 text-sm">Consistência de
+                            marca</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 rounded-xl bg-gray-50 border border-gray-100 p-4 text-sm text-gray-600">
+            Atendemos negócios e times em crescimento com um fluxo objetivo e mensurável
+        </div>
+
+        <div id="servicos" class="mt-10">
+            <h2 class="text-2xl font-semibold">Serviços</h2>
+            <p class="mt-2 text-gray-600">
+                Um pacote enxuto para gerar demanda e dar previsibilidade ao crescimento.
+            </p>
+
+            <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-2xl border border-gray-100 bg-gray-50 p-5 hover:bg-white transition">
+                    <img src="{% static 'images/illustrations/analytics-setup.webp' %}"
+                        alt="Ilustração de analytics e setup" class="h-24 w-auto mx-auto" loading="lazy" />
+                    <p class="mt-4 font-semibold text-center">SEO & Conteúdo</p>
+                    <p class="mt-2 text-sm text-gray-600 text-center">
+                        Estrutura e conteúdo para tráfego orgânico qualificado.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-gray-100 bg-gray-50 p-5 hover:bg-white transition">
+                    <img src="{% static 'images/illustrations/growth-chart.webp' %}"
+                        alt="Ilustração de crescimento e performance" class="h-24 w-auto mx-auto" loading="lazy" />
+                    <p class="mt-4 font-semibold text-center">Tráfego Pago</p>
+                    <p class="mt-2 text-sm text-gray-600 text-center">
+                        Campanhas com foco em conversão e otimização contínua.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-gray-100 bg-gray-50 p-5 hover:bg-white transition">
+                    <img src="{% static 'images/illustrations/social-media.webp' %}" alt="Ilustração de redes sociais"
+                        class="h-24 w-auto mx-auto" loading="lazy" />
+                    <p class="mt-4 font-semibold text-center">Social Media</p>
+                    <p class="mt-2 text-sm text-gray-600 text-center">
+                        Calendário, criação e consistência visual de marca.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-gray-100 bg-gray-50 p-5 hover:bg-white transition">
+                    <img src="{% static 'images/illustrations/landing-page.webp' %}" alt="Ilustração de landing page"
+                        class="h-24 w-auto mx-auto" loading="lazy" />
+                    <p class="mt-4 font-semibold text-center">Landing Pages</p>
+                    <p class="mt-2 text-sm text-gray-600 text-center">
+                        Páginas objetivas para captação e validação de oferta.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="cases" class="mt-10">
+            <h2 class="text-2xl font-semibold">Cases</h2>
+            <p class="mt-2 text-gray-600">Exemplos de aplicações comuns.</p>
+
+            <div class="mt-6 grid md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-gray-900 text-white p-5">
+                    <p class="font-semibold">Negócio local</p>
+                    <p class="mt-2 text-sm text-gray-200">
+                        Campanhas geolocalizadas + landing para aumentar pedidos e contato.
+                    </p>
+                </div>
+                <div class="rounded-2xl bg-gray-900 text-white p-5">
+                    <p class="font-semibold">Serviço B2B</p>
+                    <p class="mt-2 text-sm text-gray-200">
+                        Geração de leads com anúncios + formulário + follow-up.
+                    </p>
+                </div>
+                <div class="rounded-2xl bg-gray-900 text-white p-5">
+                    <p class="font-semibold">E-commerce</p>
+                    <p class="mt-2 text-sm text-gray-200">
+                        Conteúdo + campanhas para melhorar tráfego qualificado e conversão.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="contato" class="mt-10">
+            <div class="rounded-2xl bg-gray-50 border border-gray-100 p-6 md:p-8">
+                <h2 class="text-2xl font-semibold">Solicite uma proposta</h2>
+
+                <p class="mt-2 text-gray-600">
+                    Informe seu objetivo e contexto. Retornamos com perguntas rápidas e um plano inicial.
+                </p>
+
+                <form class="mt-6 grid md:grid-cols-2 gap-4" method="post">
+                    {% csrf_token %}
+
+                    <div class="md:col-span-1">
+                        <label class="text-sm text-gray-700">Nome</label>
+                        <input name="nome" required
+                            class="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 focus:outline-none focus:ring"
+                            placeholder="Seu nome" />
+                    </div>
+
+                    <div class="md:col-span-1">
+                        <label class="text-sm text-gray-700">E-mail</label>
+                        <input name="email" type="email" required
+                            class="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 focus:outline-none focus:ring"
+                            placeholder="voce@empresa.com" />
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="text-sm text-gray-700">Mensagem</label>
+                        <textarea name="mensagem" rows="4" required
+                            class="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 focus:outline-none focus:ring"
+                            placeholder="Ex: queremos gerar mais leads e melhorar nosso site/landing"></textarea>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <button class="w-full rounded-lg bg-gray-900 text-white py-2.5 font-medium hover:bg-gray-800">
+                            Enviar mensagem
+                        </button>
+                        <p class="mt-2 text-xs text-gray-500">
+                            Ao enviar, você concorda em receber contato da equipe para alinhamento inicial.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-sm text-gray-500">
+        © {{ now|date:"Y" }} Mupi Digital — estratégia, execução e performance.
+    </footer>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        const toasts = document.querySelectorAll(".toast");
+        toasts.forEach((toast) => {
+            const closeBtn = toast.querySelector(".toast-close");
+            const timeout = parseInt(toast.dataset.timeout || "4500", 10);
+
+            const removeToast = () => {
+                toast.classList.add("opacity-0", "translate-x-2");
+                setTimeout(() => toast.remove(), 200);
+            };
+
+            toast.classList.add("transition", "duration-200", "ease-out");
+
+            closeBtn?.addEventListener("click", removeToast);
+
+            setTimeout(removeToast, timeout);
+        });
+    })();
+
+    (function () {
+        const btn = document.getElementById("menuBtn");
+        const menu = document.getElementById("mobileMenu");
+        if (!btn || !menu) return;
+
+        const toggle = () => {
+            const isHidden = menu.classList.contains("hidden");
+            menu.classList.toggle("hidden");
+            btn.setAttribute("aria-expanded", String(isHidden));
+        };
+
+        btn.addEventListener("click", toggle);
+
+        // Fecha ao clicar em um link
+        menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+            if (!menu.classList.contains("hidden")) toggle();
+        }));
+    })();
+</script>
+{% endblock %}
