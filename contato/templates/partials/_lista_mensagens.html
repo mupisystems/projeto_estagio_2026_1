@@ -10,6 +10,7 @@
                         <th class="p-6 text-right font-semibold">Recebido em</th>
                     </tr>
                 </thead>
+                
                 <tbody class="divide-y divide-white/5">
                     {% for msg in mensagens %}
                     <tr 
@@ -22,7 +23,7 @@
                             {% if not msg.lida %}
                                 <div class="h-3 w-3 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]" title="Não lida"></div>
                             {% else %}
-                                <div class="h-3 w-3 rounded-full bg-slate-700" title="Lido"></div>
+                                <div class="h-3 w-3 rounded-full bg-slate-700" title="Lida"></div>
                             {% endif %}
                         </td>
                         
@@ -73,7 +74,7 @@
                         hx-get="{% url 'painel_pesquisa' %}?page={{ mensagens.previous_page_number }}&q={{ q }}&status={{ status }}"
                         hx-target="#tabela-container"
                         hx-swap="outerHTML"
-                        class="rounded bg-slate-700 px-3 py-1 text-sm text-white transition-colors hover:bg-slate-600">
+                        class="cursor-pointer rounded bg-slate-700 px-3 py-1 text-sm text-white transition-colors hover:bg-slate-600">
                         Anterior
                     </button>
                 {% endif %}
@@ -83,7 +84,7 @@
                         hx-get="{% url 'painel_pesquisa' %}?page={{ mensagens.next_page_number }}&q={{ q }}&status={{ status }}"
                         hx-target="#tabela-container"
                         hx-swap="outerHTML"
-                        class="rounded bg-slate-700 px-3 py-1 text-sm text-white transition-colors hover:bg-slate-600">
+                        class="cursor-pointer rounded bg-slate-700 px-3 py-1 text-sm text-white transition-colors hover:bg-slate-600">
                         Próxima
                     </button>
                 {% endif %}

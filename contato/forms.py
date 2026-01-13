@@ -40,7 +40,7 @@ class MensagemForm(forms.ModelForm):
     assunto = forms.ChoiceField(
         choices=OPCOES,
         widget=forms.Select(attrs={
-            'class': css_input
+            'class': css_input + ' cursor-pointer'
         })
     )
     mensagem = forms.CharField(

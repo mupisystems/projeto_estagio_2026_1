@@ -1,7 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.shortcuts import redirect, render, get_object_or_404
-from django.urls import reverse
 from django.core.paginator import Paginator
 from django.db.models import Q
 
@@ -10,8 +9,6 @@ from contato.forms import MensagemForm
 
 
 def landpage(request):
-    form_action = reverse('landpage')
-
     if request.method == 'POST':
         form = MensagemForm(request.POST)
 
@@ -21,14 +18,12 @@ def landpage(request):
         
         context = {
             'form': form,
-            'form_action': form_action
         }
 
         return render(request, 'partials/_form.html', context)
 
     context = {
         'form': MensagemForm(),
-        'form_action': form_action
     }
 
     if request.headers.get('HX-Request'):
